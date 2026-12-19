@@ -20,19 +20,10 @@ PAGES = ["", "support/", "privacy/"]
 TEXT = {
     "en": {
         "nav": ("Support", "Privacy"),
-        "store": "View on the App Store",
         "home_title": "Moo: Powerful Money Mate",
         "home_desc": "Set a daily budget and see how much you'll save by payday and in a year. Everything stays on your iPhone.",
         "hero": "How much can I spend today?",
         "hero_sub": "Set your daily amount first. Moo shows how much you'll have by payday, in a year, and for the things you want.",
-        "features": [
-            ("Daily budget", "The most you can spend each day, worked out from your income, bills and savings."),
-            ("Log in seconds", "Tap in an amount or snap a receipt. Receipts are read on your iPhone."),
-            ("Bills", "Rent, subscriptions, installments and card bills, in the order they're due."),
-            ("Goals", "See when you can buy what you want, and how much sooner if you spend a little less."),
-            ("Your money mate", "moo cheers when you stay on budget and worries when you overspend."),
-            ("Only on your iPhone", "No sign-up, no server. Your records never leave your iPhone."),
-        ],
         "support_title": "Support",
         "support_lead": "Moo is a budget app: set your daily amount first and see how much you'll have by payday and in a year.",
         "support_mail": "Email <a class=\"link\" href=\"mailto:{m}\">{m}</a>. We usually reply within a few days. In the app: Me, Settings, Contact us.",
@@ -70,19 +61,10 @@ TEXT = {
     },
     "ko": {
         "nav": ("지원", "개인정보 처리방침"),
-        "store": "App Store에서 보기",
         "home_title": "Moo: 하루 예산 가계부",
         "home_desc": "하루 예산을 정하면 월급날까지, 1년 뒤에 얼마가 모이는지 보여주는 가계부. 모든 기록은 내 iPhone에만 있어요.",
         "hero": "오늘은 얼마까지 써도 될까?",
         "hero_sub": "하루에 쓸 돈을 먼저 정하세요. 월급날까지, 1년 뒤, 갖고 싶은 것까지 얼마가 모이는지 Moo가 보여줘요.",
-        "features": [
-            ("하루 예산", "수입, 고정비, 모을 돈으로 하루에 최대 얼마까지 쓸 수 있는지 알려줘요."),
-            ("쓴 돈 기록", "금액을 누르거나 영수증을 찍으면 끝이에요. 영수증은 iPhone 안에서 읽어요."),
-            ("고정비", "월세, 구독, 할부, 카드값을 나가는 날짜순으로 보여줘요."),
-            ("목표", "갖고 싶은 것을 언제 살 수 있는지, 조금 덜 쓰면 얼마나 앞당겨지는지 보여줘요."),
-            ("재정 메이트 moo", "예산을 지키면 칭찬하고, 많이 쓰면 걱정해요."),
-            ("내 iPhone에만", "가입도 서버도 없어요. 기록은 iPhone 밖으로 나가지 않아요."),
-        ],
         "support_title": "지원",
         "support_lead": "Moo는 하루에 쓸 돈을 먼저 정하면 월급날까지, 1년 뒤에 얼마가 모이는지 보여주는 가계부예요.",
         "support_mail": "<a class=\"link\" href=\"mailto:{m}\">{m}</a>로 보내 주세요. 보통 며칠 안에 답장드려요. 앱에서는 마이, 설정, 문의하기에서 보낼 수 있어요.",
@@ -120,19 +102,10 @@ TEXT = {
     },
     "ja": {
         "nav": ("サポート", "プライバシーポリシー"),
-        "store": "App Storeで見る",
         "home_title": "Moo: 1日の予算で貯める家計簿",
         "home_desc": "1日の予算を決めると、給料日まで、1年後にいくら貯まるかがわかる家計簿。記録はすべてiPhoneの中だけ。",
         "hero": "今日はいくらまで使っていい？",
         "hero_sub": "1日に使う金額を先に決めましょう。給料日まで、1年後、欲しいものまでにいくら貯まるかをMooが見せてくれます。",
-        "features": [
-            ("1日の予算", "収入、固定費、貯めたい金額から、1日に最大いくらまで使えるかがわかります。"),
-            ("かんたん記録", "金額を入力するか、レシートを撮るだけ。レシートはiPhoneの中で読み取ります。"),
-            ("固定費", "家賃、サブスク、分割払い、カードの引き落としを日付順に表示します。"),
-            ("目標", "欲しいものがいつ買えるか、少し節約するとどれだけ早まるかがわかります。"),
-            ("お金の相棒moo", "予算を守るとほめてくれて、使いすぎると心配します。"),
-            ("iPhoneの中だけ", "登録もサーバーもありません。記録がiPhoneの外に出ることはありません。"),
-        ],
         "support_title": "サポート",
         "support_lead": "Mooは、1日に使う金額を先に決めると、給料日までと1年後にいくら貯まるかがわかる家計簿アプリです。",
         "support_mail": "<a class=\"link\" href=\"mailto:{m}\">{m}</a> までお送りください。通常、数日以内にお返事します。アプリでは、マイ、設定、お問い合わせから送れます。",
@@ -170,19 +143,10 @@ TEXT = {
     },
     "es": {
         "nav": ("Soporte", "Privacidad"),
-        "store": "Ver en App Store",
         "home_title": "Moo: presupuesto diario y ahorro",
         "home_desc": "Fija un presupuesto diario y mira cuánto ahorrarás el día de pago y en un año. Todo se queda en tu iPhone.",
         "hero": "¿Cuánto puedo gastar hoy?",
         "hero_sub": "Decide primero cuánto gastar al día. Moo te muestra cuánto tendrás el día de pago, en un año y para lo que quieres comprar.",
-        "features": [
-            ("Presupuesto diario", "Lo máximo que puedes gastar cada día, según tus ingresos, gastos fijos y ahorro."),
-            ("Registra en segundos", "Escribe la cantidad o toma una foto del recibo. Los recibos se leen en tu iPhone."),
-            ("Gastos fijos", "Vivienda, suscripciones, cuotas y tarjetas, en el orden en que se pagan."),
-            ("Metas", "Mira cuándo podrás comprar lo que quieres y cuánto antes si gastas un poco menos."),
-            ("Tu compañero de finanzas", "moo te felicita cuando cumples tu presupuesto y se preocupa cuando gastas de más."),
-            ("Solo en tu iPhone", "Sin registro ni servidores. Tus datos nunca salen de tu iPhone."),
-        ],
         "support_title": "Soporte",
         "support_lead": "Moo es una app de presupuesto: decide primero cuánto gastar al día y mira cuánto tendrás el día de pago y en un año.",
         "support_mail": "Escribe a <a class=\"link\" href=\"mailto:{m}\">{m}</a>. Solemos responder en unos días. En la app: Yo, Ajustes, Contactar.",
@@ -221,6 +185,165 @@ TEXT = {
 }
 
 
+# 소개 페이지의 글. 앱 화면 설명은 App Store 스크린샷 글(앱 레포 design/store/frame.py)과 같다.
+# 숫자는 화면에 찍힌 예시 값 그대로다(하루 예산 화면의 "1년이면 102만 원 모여요").
+LANDING = {
+    "en": {
+        "badge": ("Download on the", "App Store"),
+        "free": "Free on iPhone",
+        "lang": "Language",
+        "chip": ("Saved in a year", 1020, "${n}", "en-US"),
+        "tour_title": "One daily amount. Moo does the rest.",
+        "tour": [
+            ("budget", "Pick a daily amount, see your year", "Moo works out how much you'll save"),
+            ("spend", "Tap the amount. That's it.", "Or snap a receipt"),
+            ("bills", "Know what goes out before payday", "Rent, subscriptions, installments, card bills"),
+            ("log", "On budget or over, day by day", "Plus a weekly report"),
+            ("goals", "When can I buy what I want?", "See how much sooner if you spend a little less"),
+            ("auto", "Log Apple Pay automatically", "Connect a shortcut once"),
+        ],
+        "mate_title": "A mate, not a spreadsheet",
+        "mate_line": "You did great today!",
+        "points": [
+            ("heart", "Your money mate", "moo cheers when you stay on budget and worries when you overspend."),
+            ("lock", "Only on your iPhone", "No sign-up, no server. Your records never leave your iPhone."),
+            ("bolt", "Moo Pro", "Unlimited goals and receipt scans, plus auto-logging. Try it free for 7 days."),
+        ],
+        "end_title": "Start with today's amount",
+        "end_sub": "Set it once, and Moo works out the rest.",
+        "legal": "Apple, the Apple logo and App Store are trademarks of Apple Inc.",
+    },
+    "ko": {
+        "badge": ("App Store에서", "다운로드"),
+        "free": "iPhone에서 무료",
+        "lang": "언어",
+        "chip": ("1년 뒤 모이는 돈", 102, "{n}만 원", "ko-KR"),
+        "tour_title": "하루 금액 하나로 시작해요",
+        "tour": [
+            ("budget", "하루 금액만 정하면 1년 뒤가 보여요", "얼마나 모이는지 바로 계산해요"),
+            ("spend", "금액만 누르면 기록 끝", "영수증을 찍어도 돼요"),
+            ("bills", "월급날까지 나갈 돈을 미리 알아요", "월세, 구독, 할부, 카드값까지"),
+            ("log", "지킨 날과 넘긴 날을 달력으로", "한 주를 돌아보는 리포트도 있어요"),
+            ("goals", "갖고 싶은 것, 언제 살 수 있을까?", "조금 덜 쓰면 얼마나 당겨지는지 보여줘요"),
+            ("auto", "카드 결제 문자로 자동 기록", "단축어를 한 번만 연결하면 돼요"),
+        ],
+        "mate_title": "가계부 말고, 재정 메이트",
+        "mate_line": "오늘도 잘 해냈어요!",
+        "points": [
+            ("heart", "재정 메이트 moo", "예산을 지키면 칭찬하고, 많이 쓰면 걱정해요."),
+            ("lock", "내 iPhone에만", "가입도 서버도 없어요. 기록은 iPhone 밖으로 나가지 않아요."),
+            ("bolt", "Moo 프로", "목표와 영수증 읽기는 무제한, 자동 기록까지. 7일 동안 무료로 써 보세요."),
+        ],
+        "end_title": "오늘 쓸 돈부터 정해 보세요",
+        "end_sub": "한 번 정하면 나머지는 Moo가 계산해요.",
+        "legal": "Apple, Apple 로고, App Store는 Apple Inc.의 상표예요.",
+    },
+    "ja": {
+        "badge": ("App Storeから", "ダウンロード"),
+        "free": "iPhoneで無料",
+        "lang": "言語",
+        "chip": ("1年で貯まるお金", 102000, "¥{n}", "ja-JP"),
+        "tour_title": "1日の金額を決めるところから",
+        "tour": [
+            ("budget", "1日の金額を決めるだけで1年後が見える", "いくら貯まるかすぐに計算"),
+            ("spend", "金額を押すだけで記録完了", "レシートを撮ってもOK"),
+            ("bills", "給料日までに出ていくお金が前もってわかる", "家賃、サブスク、分割払い、カードまで"),
+            ("log", "守った日とオーバーした日をカレンダーで", "1週間を振り返るレポートも"),
+            ("goals", "欲しいものはいつ買える？", "少し節約するとどれだけ早まるかも"),
+            ("auto", "Apple Payの支払いを自動で記録", "ショートカットを一度つなぐだけ"),
+        ],
+        "mate_title": "家計簿じゃなくて、お金の相棒",
+        "mate_line": "今日もよくがんばりました！",
+        "points": [
+            ("heart", "お金の相棒moo", "予算を守るとほめてくれて、使いすぎると心配します。"),
+            ("lock", "iPhoneの中だけ", "登録もサーバーもありません。記録がiPhoneの外に出ることはありません。"),
+            ("bolt", "Moo Pro", "目標とレシート読み取りが無制限、自動記録も。7日間無料で試せます。"),
+        ],
+        "end_title": "まずは今日使えるお金から",
+        "end_sub": "一度決めれば、あとはMooが計算します。",
+        "legal": "Apple、Appleのロゴ、App StoreはApple Inc.の商標です。",
+    },
+    "es": {
+        "badge": ("Descárgalo en el", "App Store"),
+        "free": "Gratis en iPhone",
+        "lang": "Idioma",
+        "chip": ("Ahorro en un año", 1020, "{n} €", "es-ES"),
+        "tour_title": "Una cantidad diaria y Moo hace el resto",
+        "tour": [
+            ("budget", "Elige una cantidad diaria y mira tu año", "Moo calcula cuánto ahorrarás"),
+            ("spend", "Toca la cantidad y listo", "O toma una foto del recibo"),
+            ("bills", "Lo que sale antes del día de pago", "Vivienda, suscripciones, cuotas y tarjetas"),
+            ("log", "Día a día, dentro o fuera del presupuesto", "Y un informe cada semana"),
+            ("goals", "¿Cuándo podré comprar lo que quiero?", "Y cuánto antes si gastas un poco menos"),
+            ("auto", "Registra Apple Pay automáticamente", "Conecta un atajo una sola vez"),
+        ],
+        "mate_title": "Un compañero, no una hoja de cálculo",
+        "mate_line": "¡Hoy también lo lograste!",
+        "points": [
+            ("heart", "Tu compañero de finanzas", "moo te felicita cuando cumples tu presupuesto y se preocupa cuando gastas de más."),
+            ("lock", "Solo en tu iPhone", "Sin registro ni servidores. Tus datos nunca salen de tu iPhone."),
+            ("bolt", "Moo Pro", "Metas y recibos sin límite, y registro automático. Pruébalo gratis 7 días."),
+        ],
+        "end_title": "Empieza por lo de hoy",
+        "end_sub": "Fíjalo una vez y Moo calcula el resto.",
+        "legal": "Apple, el logotipo de Apple y App Store son marcas comerciales de Apple Inc.",
+    },
+}
+
+# 앱 아이콘과 같은 줄 아이콘(Majesticons). 지구본만 같은 굵기로 따로 그렸다.
+ICONS = {
+    "heart": '<path d="M17 4c-3.2 0-5 2.667-5 4 0-1.333-1.8-4-5-4S3 6.667 3 8c0 7 9 12 9 12s9-5 9-12c0-1.333-.8-4-4-4z"/>',
+    "lock": '<path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2m-8 0V7a4 4 0 0 1 4-4v0a4 4 0 0 1 4 4v3m-8 0h8m-4 4v3"/>',
+    "bolt": '<path d="M4 14 14 3v7h6L10 21v-7H4z"/>',
+    "chevron": '<path d="m17 10-5 5-5-5"/>',
+    "check": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3z"/>',
+}
+APPLE = "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+
+# moo 그림. 앱의 BuffaloArt(ios/Hope/Design/Buffalo.swift)와 같은 칸이다. 앱처럼 움직이지 않고 눈과 선글라스만 바뀐다.
+MOO = [
+    "....bb......................",
+    "...bcb....bbbbb........bb...",
+    "..bcb...bbdddeebbb.....bcb..",
+    ".bccb.bbdddbbdbddebb....bcb.",
+    ".bccbbeedbbeddddddddb...bcfb",
+    ".bfccbbbbeddddddcdcdebbbccfb",
+    ".bffcccccbededdddcedbbfccffb",
+    "..bffcccfbeeeddeddebbebfffb.",
+    ".bebffffbedddeebedbeddbbbb..",
+    ".beebbbbedddddeebbeddddbedb.",
+    "beebdddeeddbbdddeeddbbdbbbdb",
+    "bebdebbeddbbabdddddgabbbeeeb",
+    "bdbbdeebddbbbbdddddgbbbbbbb.",
+    "bddebbbedddbbddbbbbbbbdb....",
+    "beddeeeeddddddbdcccdbdddb...",
+    "bedddddbeddddbdbdddbdbddb...",
+    "bedddddbeddddbdddddddbdeb...",
+    "beedddddbeeddbedbbbdebehb...",
+    "beeddddddbheeebedddbbebb....",
+    ".beeddddddeeeeebbbbeeheb....",
+    ".bebededddddeeeeeeeeeeb.....",
+    "..bbeeeeddddddeeeeeeeb......",
+    "..bebeebddddeddeeehebb......",
+    "..beebbbedddbeeeehbeb.......",
+    "...bhhb.bdddbbbbbbeeb.......",
+    "...bbb..beeeb...bhhb........",
+    ".........bbb.....bbb........",
+]
+MOO_COLORS = {"a": "#ffffff", "b": "#10142f", "c": "#f9e1b9", "d": "#db9e6f", "e": "#ad6d5a", "f": "#d2af91", "g": "#1c2248", "h": "#6c4b5c", "k": "#05070f"}
+# 감은 눈: 앱의 closing과 같은 칸을 털색으로 덮는다.
+MOO_LIDS = [(10, [11, 12]), (11, [10, 11, 12, 13]), (13, [11, 12]), (10, [20, 21]), (11, [19, 20, 21])]
+MOO_SHADES = [
+    ".....kkkkkkkkkkkkkkkkkkk....",
+    ".........kkakakk.kkakakk....",
+    ".........kakakkk.kakakkk....",
+    ".........kkkkkkk.kkkkkkk....",
+    "..........kkkkk...kkkkk.....",
+]
+MOO_SHADES_ROW = 9
+
+
 def url(lang, page):
     return f"{SITE}/{'' if lang == 'en' else lang + '/'}{page}"
 
@@ -233,12 +356,50 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
+def icon(name, cls="ic"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def badge(lang, cls=""):
+    small, big = LANDING[lang]["badge"]
+    return (f'<a class="store{" " + cls if cls else ""}" href="{STORE}" translate="no">'
+            f'<svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{APPLE}"/></svg>'
+            f'<span><small>{esc(small)}</small><strong>{esc(big)}</strong></span></a>')
+
+
+def cells(art, top=0, only=None):
+    """칸을 색마다 한 path로 묶는다."""
+    paths = {}
+    for y, row in enumerate(art):
+        for x, c in enumerate(row):
+            if c == "." or (only and (y, x) not in only):
+                continue
+            paths.setdefault(c, []).append(f"M{x} {y + top}h1v1h-1z")
+    return "".join(f'<path fill="{MOO_COLORS[c]}" d="{"".join(d)}"/>' for c, d in sorted(paths.items()))
+
+
+def moo():
+    lids = {(r, c) for r, cs in MOO_LIDS for c in cs}
+    closed = [["d" if (y, x) in lids else ch for x, ch in enumerate(row)] for y, row in enumerate(MOO)]
+    return (f'<svg class="moo" viewBox="0 -6 28 33" shape-rendering="crispEdges" role="img" aria-label="moo">'
+            f'<g>{cells(MOO)}</g><g class="lids">{cells(closed, only=lids)}</g>'
+            f'<g class="shades">{cells(MOO_SHADES, top=MOO_SHADES_ROW)}</g></svg>')
+
+
+def phone(lang, shot, cls="", lazy=True, extra=""):
+    return (f'<div class="phone{" " + cls if cls else ""}"><div class="screen">'
+            f'<img src="/moo/assets/screens/{lang}/{shot}.webp" alt="" width="720" height="1564"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+            f'{extra}</div></div>')
+
+
 def layout(lang, page, title, desc, body):
     t = TEXT[lang]
     alternates = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{url(l, page)}">' for l in LANGS)
-    switch = " ".join(
-        f'<a href="{href(l, page)}"{" aria-current=\"true\"" if l == lang else ""} lang="{l}">{NAMES[l]}</a>' for l in LANGS)
+    choices = "\n".join(
+        f'          <li><a href="{href(l, page)}" lang="{l}" hreflang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{NAMES[l]}{icon("check") if l == lang else ""}</a></li>'
+        for l in LANGS)
     app_meta = '\n  <meta name="apple-itunes-app" content="app-id=6849076683">' if page == "" else ""
+    year = "2026"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -246,6 +407,7 @@ def layout(lang, page, title, desc, body):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
+  <meta name="theme-color" content="#2b2d31">
   <link rel="canonical" href="{url(lang, page)}">
 {alternates}
   <link rel="alternate" hreflang="x-default" href="{url('en', page)}">
@@ -254,17 +416,31 @@ def layout(lang, page, title, desc, body):
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:image" content="{SITE}/assets/icon.png">{app_meta}
+  <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/moo/assets/site.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="{href(lang, '')}"><img src="/moo/assets/icon.png" alt="" width="32" height="32">Moo</a>
-    <nav><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a></nav>
+    <a class="brand" href="{href(lang, '')}" translate="no"><img src="/moo/assets/icon.png" alt="" width="30" height="30">Moo</a>
+    <nav class="links"><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a></nav>
+    <details class="lang">
+      <summary aria-label="{esc(LANDING[lang]['lang'])}">{icon("globe")}<span>{NAMES[lang]}</span>{icon("chevron", "ic chev")}</summary>
+      <div class="menu" translate="no">
+        <ul>
+{choices}
+        </ul>
+      </div>
+    </details>
   </header>
 {body}
   <footer class="foot">
-    <p class="langs">{switch}</p>
-    <p><a class="link" href="mailto:{MAIL}">{MAIL}</a></p>
+    <div class="foot-in">
+      <a class="brand" href="{href(lang, '')}" translate="no"><img src="/moo/assets/icon.png" alt="" width="24" height="24">Moo</a>
+      <nav><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a><a href="mailto:{MAIL}">{MAIL}</a></nav>
+    </div>
+    <p class="fine">&copy; {year} Moo. {esc(LANDING[lang]['legal'])}</p>
   </footer>
 </body>
 </html>
@@ -272,19 +448,69 @@ def layout(lang, page, title, desc, body):
 
 
 def home(lang):
-    t = TEXT[lang]
-    tiles = "\n".join(f'      <li><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for a, b in t["features"])
+    t, h = TEXT[lang], LANDING[lang]
+    label, value, fmt, locale = h["chip"]
+    chip = (f'<div class="chip" data-count="{value}" data-format="{html.escape(fmt)}" data-locale="{locale}">'
+            f'<span>{esc(label)}</span><b>{esc(fmt.replace("{n}", format(value, ",") if locale != "es-ES" else str(value)))}</b></div>')
+    steps = "\n".join(
+        f'        <li class="step" data-shot="{shot}">\n'
+        f'          <span class="num">{i:02d}</span>\n'
+        f'          <h3>{esc(title)}</h3>\n'
+        f'          <p>{esc(sub)}</p>\n'
+        f'          {phone(lang, shot, "inline")}\n'
+        f'        </li>'
+        for i, (shot, title, sub) in enumerate(h["tour"], 1))
+    first = h["tour"][0][0]
+    stack = "".join(
+        f'<img src="/moo/assets/screens/{lang}/{shot}.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="{shot}"{" class=\"on\"" if shot == first else ""}>'
+        for shot, _, _ in h["tour"])
+    points = "\n".join(
+        f'          <li class="reveal"{" data-shades" if name == "bolt" else ""} tabindex="0" style="--d:{i * 80}ms">{icon(name)}<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div></li>'
+        for i, (name, a, b) in enumerate(h["points"]))
     body = f"""  <section class="hero">
-    <img class="icon" src="/moo/assets/icon.png" alt="Moo" width="112" height="112">
-    <h1>{esc(t['hero'])}</h1>
-    <p>{esc(t['hero_sub'])}</p>
-    <a class="button" href="{STORE}">{esc(t['store'])}</a>
+    <svg class="trend" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 290 L80 276 L150 284 L230 250 L300 262 L380 222 L450 236 L530 190 L600 204 L680 158 L750 170 L830 128 L900 140 L980 96 L1050 104 L1120 60 L1200 48"/></svg>
+    <div class="hero-in">
+      <div class="hero-text">
+        <p class="eyebrow reveal">{esc(t['home_title'])}</p>
+        <h1 class="reveal" style="--d:80ms">{esc(t['hero'])}</h1>
+        <p class="sub reveal" style="--d:160ms">{esc(t['hero_sub'])}</p>
+        <div class="get reveal" style="--d:240ms">{badge(lang)}<span class="free">{esc(h['free'])}</span></div>
+      </div>
+      <div class="hero-phone reveal" style="--d:200ms">
+        <div class="float">{phone(lang, "home", "tilt", lazy=False)}</div>
+        {chip}
+      </div>
+    </div>
   </section>
-  <main class="page">
-    <ul class="tiles">
-{tiles}
-    </ul>
-  </main>"""
+  <section class="tour">
+    <h2 class="reveal">{esc(h['tour_title'])}</h2>
+    <div class="tour-in">
+      <ol class="steps">
+{steps}
+      </ol>
+      <div class="dots"></div>
+      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen">{stack}</div></div></div>
+    </div>
+  </section>
+  <section class="mate">
+    <div class="mate-in">
+      <div class="moo-box reveal">
+        <p class="bubble">{esc(h['mate_line'])}</p>
+        {moo()}
+      </div>
+      <div>
+        <h2 class="reveal">{esc(h['mate_title'])}</h2>
+        <ul class="points">
+{points}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="end">
+    <h2 class="reveal">{esc(h['end_title'])}</h2>
+    <p class="reveal" style="--d:80ms">{esc(h['end_sub'])}</p>
+    <div class="reveal" style="--d:160ms">{badge(lang)}</div>
+  </section>"""
     return layout(lang, "", t["home_title"], t["home_desc"], body)
 
 

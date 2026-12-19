@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>개인정보 처리방침, Moo</title>
   <meta name="description" content="Moo는 어떤 개인정보도 수집하거나, 서버에 저장하거나, 제3자와 공유하거나 판매하지 않습니다.">
+  <meta name="theme-color" content="#2b2d31">
   <link rel="canonical" href="https://wlswo.me/moo/ko/privacy/">
   <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/privacy/">
   <link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/privacy/">
@@ -16,12 +17,26 @@
   <meta property="og:title" content="개인정보 처리방침, Moo">
   <meta property="og:description" content="Moo는 어떤 개인정보도 수집하거나, 서버에 저장하거나, 제3자와 공유하거나 판매하지 않습니다.">
   <meta property="og:image" content="https://wlswo.me/moo/assets/icon.png">
+  <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/moo/assets/site.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/moo/ko/"><img src="/moo/assets/icon.png" alt="" width="32" height="32">Moo</a>
-    <nav><a href="/moo/ko/support/">지원</a><a href="/moo/ko/privacy/">개인정보 처리방침</a></nav>
+    <a class="brand" href="/moo/ko/" translate="no"><img src="/moo/assets/icon.png" alt="" width="30" height="30">Moo</a>
+    <nav class="links"><a href="/moo/ko/support/">지원</a><a href="/moo/ko/privacy/">개인정보 처리방침</a></nav>
+    <details class="lang">
+      <summary aria-label="언어"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3z"/></svg><span>한국어</span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 10-5 5-5-5"/></svg></summary>
+      <div class="menu" translate="no">
+        <ul>
+          <li><a href="/moo/privacy/" lang="en" hreflang="en">English</a></li>
+          <li><a href="/moo/ko/privacy/" lang="ko" hreflang="ko" aria-current="true">한국어<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="/moo/ja/privacy/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/moo/es/privacy/" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </details>
   </header>
   <main class="page doc">
     <p class="kicker">Moo</p>
@@ -58,8 +73,11 @@
     <p><a class="link" href="mailto:moo@wlswo.me">moo@wlswo.me</a></p>
   </main>
   <footer class="foot">
-    <p class="langs"><a href="/moo/privacy/" lang="en">English</a> <a href="/moo/ko/privacy/" aria-current="true" lang="ko">한국어</a> <a href="/moo/ja/privacy/" lang="ja">日本語</a> <a href="/moo/es/privacy/" lang="es">Español</a></p>
-    <p><a class="link" href="mailto:moo@wlswo.me">moo@wlswo.me</a></p>
+    <div class="foot-in">
+      <a class="brand" href="/moo/ko/" translate="no"><img src="/moo/assets/icon.png" alt="" width="24" height="24">Moo</a>
+      <nav><a href="/moo/ko/support/">지원</a><a href="/moo/ko/privacy/">개인정보 처리방침</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></nav>
+    </div>
+    <p class="fine">&copy; 2026 Moo. Apple, Apple 로고, App Store는 Apple Inc.의 상표예요.</p>
   </footer>
 </body>
 </html>
