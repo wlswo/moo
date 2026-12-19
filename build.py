@@ -196,10 +196,11 @@ LANDING = {
         "tour_title": "One daily amount. Moo does the rest.",
         "tour": [
             ("budget", "Pick a daily amount, see your year", "Moo works out how much you'll save"),
-            ("spend", "Tap the amount. That's it.", "Or snap a receipt"),
+            ("spend", "Tap the amount. That's it.", "Today's budget updates right away"),
+            ("receipt", "Just snap the receipt", "Moo reads the store, date and total"),
             ("bills", "Know what goes out before payday", "Rent, subscriptions, installments, card bills"),
             ("log", "On budget or over, day by day", "Plus a weekly report"),
-            ("goals", "When can I buy what I want?", "See how much sooner if you spend a little less"),
+            ("goals", "When can I buy what I want?", "Enter a price and see when you can buy it"),
             ("auto", "Log Apple Pay automatically", "Connect a shortcut once"),
         ],
         "mate_title": "A mate, not a spreadsheet",
@@ -221,10 +222,11 @@ LANDING = {
         "tour_title": "하루 금액 하나로 시작해요",
         "tour": [
             ("budget", "하루 금액만 정하면 1년 뒤가 보여요", "얼마나 모이는지 바로 계산해요"),
-            ("spend", "금액만 누르면 기록 끝", "영수증을 찍어도 돼요"),
+            ("spend", "금액만 누르면 기록 끝", "기록하면 오늘 남은 돈이 바로 바뀌어요"),
+            ("receipt", "영수증은 찍기만 하세요", "가게, 날짜, 금액을 알아서 읽어요"),
             ("bills", "월급날까지 나갈 돈을 미리 알아요", "월세, 구독, 할부, 카드값까지"),
             ("log", "지킨 날과 넘긴 날을 달력으로", "한 주를 돌아보는 리포트도 있어요"),
-            ("goals", "갖고 싶은 것, 언제 살 수 있을까?", "조금 덜 쓰면 얼마나 당겨지는지 보여줘요"),
+            ("goals", "갖고 싶은 것, 언제 살 수 있을까?", "가격만 넣으면 언제 살 수 있는지 알려줘요"),
             ("auto", "카드 결제 문자로 자동 기록", "단축어를 한 번만 연결하면 돼요"),
         ],
         "mate_title": "가계부 말고, 재정 메이트",
@@ -246,10 +248,11 @@ LANDING = {
         "tour_title": "1日の金額を決めるところから",
         "tour": [
             ("budget", "1日の金額を決めるだけで1年後が見える", "いくら貯まるかすぐに計算"),
-            ("spend", "金額を押すだけで記録完了", "レシートを撮ってもOK"),
+            ("spend", "金額を押すだけで記録完了", "記録するとすぐに今日の残りが変わります"),
+            ("receipt", "レシートは撮るだけ", "お店、日付、金額を自動で読み取ります"),
             ("bills", "給料日までに出ていくお金が前もってわかる", "家賃、サブスク、分割払い、カードまで"),
             ("log", "守った日とオーバーした日をカレンダーで", "1週間を振り返るレポートも"),
-            ("goals", "欲しいものはいつ買える？", "少し節約するとどれだけ早まるかも"),
+            ("goals", "欲しいものはいつ買える？", "値段を入れるだけで、いつ買えるかわかります"),
             ("auto", "Apple Payの支払いを自動で記録", "ショートカットを一度つなぐだけ"),
         ],
         "mate_title": "家計簿じゃなくて、お金の相棒",
@@ -271,10 +274,11 @@ LANDING = {
         "tour_title": "Una cantidad diaria y Moo hace el resto",
         "tour": [
             ("budget", "Elige una cantidad diaria y mira tu año", "Moo calcula cuánto ahorrarás"),
-            ("spend", "Toca la cantidad y listo", "O toma una foto del recibo"),
+            ("spend", "Toca la cantidad y listo", "Tu presupuesto de hoy se actualiza al instante"),
+            ("receipt", "Solo fotografía el recibo", "Moo lee la tienda, la fecha y el total"),
             ("bills", "Lo que sale antes del día de pago", "Vivienda, suscripciones, cuotas y tarjetas"),
             ("log", "Día a día, dentro o fuera del presupuesto", "Y un informe cada semana"),
-            ("goals", "¿Cuándo podré comprar lo que quiero?", "Y cuánto antes si gastas un poco menos"),
+            ("goals", "¿Cuándo podré comprar lo que quiero?", "Pon el precio y mira cuándo podrás comprarlo"),
             ("auto", "Registra Apple Pay automáticamente", "Conecta un atajo una sola vez"),
         ],
         "mate_title": "Un compañero, no una hoja de cálculo",
@@ -392,6 +396,13 @@ def phone(lang, shot, cls="", lazy=True, extra=""):
             f'{extra}</div></div>')
 
 
+def clip(lang, shot, on=False):
+    """기능이 움직이는 영상(앱을 시뮬레이터에서 녹화한 것, 앱 레포 design/site/record.sh). 보일 때만 받는다."""
+    src = f"/moo/assets/video/{lang}/{shot}"
+    return (f'<video muted playsinline loop preload="none" poster="{src}.webp" data-shot="{shot}"'
+            f'{" class=\"on\"" if on else ""} aria-hidden="true"><source src="{src}.mp4" type="video/mp4"></video>')
+
+
 def layout(lang, page, title, desc, body):
     t = TEXT[lang]
     alternates = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{url(l, page)}">' for l in LANGS)
@@ -399,6 +410,9 @@ def layout(lang, page, title, desc, body):
         f'          <li><a href="{href(l, page)}" lang="{l}" hreflang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{NAMES[l]}{icon("check") if l == lang else ""}</a></li>'
         for l in LANGS)
     app_meta = '\n  <meta name="apple-itunes-app" content="app-id=6849076683">' if page == "" else ""
+    # 소개 페이지는 처음 들어올 때 한 번(탭을 닫기 전까지) 앱 스플래시처럼 로고를 그린다.
+    intro_check = (';try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
+                   'document.documentElement.classList.add("intro-on")}catch(e){}') if page == "" else ""
     year = "2026"
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -418,7 +432,7 @@ def layout(lang, page, title, desc, body):
   <meta property="og:image" content="{SITE}/assets/icon.png">{app_meta}
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js"){intro_check}</script>
   <script src="/moo/assets/site.js" defer></script>
 </head>
 <body>
@@ -457,17 +471,16 @@ def home(lang):
         f'          <span class="num">{i:02d}</span>\n'
         f'          <h3>{esc(title)}</h3>\n'
         f'          <p>{esc(sub)}</p>\n'
-        f'          {phone(lang, shot, "inline")}\n'
+        f'          <div class="phone inline"><div class="screen">{clip(lang, shot)}</div></div>\n'
         f'        </li>'
         for i, (shot, title, sub) in enumerate(h["tour"], 1))
     first = h["tour"][0][0]
-    stack = "".join(
-        f'<img src="/moo/assets/screens/{lang}/{shot}.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="{shot}"{" class=\"on\"" if shot == first else ""}>'
-        for shot, _, _ in h["tour"])
+    stack = "".join(clip(lang, shot, shot == first) for shot, _, _ in h["tour"])
     points = "\n".join(
         f'          <li class="reveal"{" data-shades" if name == "bolt" else ""} tabindex="0" style="--d:{i * 80}ms">{icon(name)}<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div></li>'
         for i, (name, a, b) in enumerate(h["points"]))
-    body = f"""  <section class="hero">
+    body = f"""  <div class="intro" aria-hidden="true"><canvas></canvas></div>
+  <section class="hero">
     <svg class="trend" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 290 L80 276 L150 284 L230 250 L300 262 L380 222 L450 236 L530 190 L600 204 L680 158 L750 170 L830 128 L900 140 L980 96 L1050 104 L1120 60 L1200 48"/></svg>
     <div class="hero-in">
       <div class="hero-text">

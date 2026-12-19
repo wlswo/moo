@@ -20,7 +20,7 @@
   <meta name="apple-itunes-app" content="app-id=6849076683">
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}</script>
   <script src="/moo/assets/site.js" defer></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
       </div>
     </details>
   </header>
+  <div class="intro" aria-hidden="true"><canvas></canvas></div>
   <section class="hero">
     <svg class="trend" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 290 L80 276 L150 284 L230 250 L300 262 L380 222 L450 236 L530 190 L600 204 L680 158 L750 170 L830 128 L900 140 L980 96 L1050 104 L1120 60 L1200 48"/></svg>
     <div class="hero-in">
@@ -62,41 +63,47 @@
           <span class="num">01</span>
           <h3>1日の金額を決めるだけで1年後が見える</h3>
           <p>いくら貯まるかすぐに計算</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/budget.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/budget.webp" data-shot="budget" aria-hidden="true"><source src="/moo/assets/video/ja/budget.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="spend">
           <span class="num">02</span>
           <h3>金額を押すだけで記録完了</h3>
-          <p>レシートを撮ってもOK</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/spend.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <p>記録するとすぐに今日の残りが変わります</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/spend.webp" data-shot="spend" aria-hidden="true"><source src="/moo/assets/video/ja/spend.mp4" type="video/mp4"></video></div></div>
+        </li>
+        <li class="step" data-shot="receipt">
+          <span class="num">03</span>
+          <h3>レシートは撮るだけ</h3>
+          <p>お店、日付、金額を自動で読み取ります</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/receipt.webp" data-shot="receipt" aria-hidden="true"><source src="/moo/assets/video/ja/receipt.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="bills">
-          <span class="num">03</span>
+          <span class="num">04</span>
           <h3>給料日までに出ていくお金が前もってわかる</h3>
           <p>家賃、サブスク、分割払い、カードまで</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/bills.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/bills.webp" data-shot="bills" aria-hidden="true"><source src="/moo/assets/video/ja/bills.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="log">
-          <span class="num">04</span>
+          <span class="num">05</span>
           <h3>守った日とオーバーした日をカレンダーで</h3>
           <p>1週間を振り返るレポートも</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/log.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/log.webp" data-shot="log" aria-hidden="true"><source src="/moo/assets/video/ja/log.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="goals">
-          <span class="num">05</span>
+          <span class="num">06</span>
           <h3>欲しいものはいつ買える？</h3>
-          <p>少し節約するとどれだけ早まるかも</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/goals.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <p>値段を入れるだけで、いつ買えるかわかります</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/goals.webp" data-shot="goals" aria-hidden="true"><source src="/moo/assets/video/ja/goals.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="auto">
-          <span class="num">06</span>
+          <span class="num">07</span>
           <h3>Apple Payの支払いを自動で記録</h3>
           <p>ショートカットを一度つなぐだけ</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/ja/auto.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/auto.webp" data-shot="auto" aria-hidden="true"><source src="/moo/assets/video/ja/auto.mp4" type="video/mp4"></video></div></div>
         </li>
       </ol>
       <div class="dots"></div>
-      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen"><img src="/moo/assets/screens/ja/budget.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="budget" class="on"><img src="/moo/assets/screens/ja/spend.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="spend"><img src="/moo/assets/screens/ja/bills.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="bills"><img src="/moo/assets/screens/ja/log.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="log"><img src="/moo/assets/screens/ja/goals.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="goals"><img src="/moo/assets/screens/ja/auto.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="auto"></div></div></div>
+      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/budget.webp" data-shot="budget" class="on" aria-hidden="true"><source src="/moo/assets/video/ja/budget.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/spend.webp" data-shot="spend" aria-hidden="true"><source src="/moo/assets/video/ja/spend.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/receipt.webp" data-shot="receipt" aria-hidden="true"><source src="/moo/assets/video/ja/receipt.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/bills.webp" data-shot="bills" aria-hidden="true"><source src="/moo/assets/video/ja/bills.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/log.webp" data-shot="log" aria-hidden="true"><source src="/moo/assets/video/ja/log.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/goals.webp" data-shot="goals" aria-hidden="true"><source src="/moo/assets/video/ja/goals.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/ja/auto.webp" data-shot="auto" aria-hidden="true"><source src="/moo/assets/video/ja/auto.mp4" type="video/mp4"></video></div></div></div>
     </div>
   </section>
   <section class="mate">

@@ -20,7 +20,7 @@
   <meta name="apple-itunes-app" content="app-id=6849076683">
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}</script>
   <script src="/moo/assets/site.js" defer></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
       </div>
     </details>
   </header>
+  <div class="intro" aria-hidden="true"><canvas></canvas></div>
   <section class="hero">
     <svg class="trend" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 290 L80 276 L150 284 L230 250 L300 262 L380 222 L450 236 L530 190 L600 204 L680 158 L750 170 L830 128 L900 140 L980 96 L1050 104 L1120 60 L1200 48"/></svg>
     <div class="hero-in">
@@ -62,41 +63,47 @@
           <span class="num">01</span>
           <h3>Pick a daily amount, see your year</h3>
           <p>Moo works out how much you'll save</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/budget.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/budget.webp" data-shot="budget" aria-hidden="true"><source src="/moo/assets/video/en/budget.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="spend">
           <span class="num">02</span>
           <h3>Tap the amount. That's it.</h3>
-          <p>Or snap a receipt</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/spend.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <p>Today's budget updates right away</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/spend.webp" data-shot="spend" aria-hidden="true"><source src="/moo/assets/video/en/spend.mp4" type="video/mp4"></video></div></div>
+        </li>
+        <li class="step" data-shot="receipt">
+          <span class="num">03</span>
+          <h3>Just snap the receipt</h3>
+          <p>Moo reads the store, date and total</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/receipt.webp" data-shot="receipt" aria-hidden="true"><source src="/moo/assets/video/en/receipt.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="bills">
-          <span class="num">03</span>
+          <span class="num">04</span>
           <h3>Know what goes out before payday</h3>
           <p>Rent, subscriptions, installments, card bills</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/bills.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/bills.webp" data-shot="bills" aria-hidden="true"><source src="/moo/assets/video/en/bills.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="log">
-          <span class="num">04</span>
+          <span class="num">05</span>
           <h3>On budget or over, day by day</h3>
           <p>Plus a weekly report</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/log.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/log.webp" data-shot="log" aria-hidden="true"><source src="/moo/assets/video/en/log.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="goals">
-          <span class="num">05</span>
+          <span class="num">06</span>
           <h3>When can I buy what I want?</h3>
-          <p>See how much sooner if you spend a little less</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/goals.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <p>Enter a price and see when you can buy it</p>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/goals.webp" data-shot="goals" aria-hidden="true"><source src="/moo/assets/video/en/goals.mp4" type="video/mp4"></video></div></div>
         </li>
         <li class="step" data-shot="auto">
-          <span class="num">06</span>
+          <span class="num">07</span>
           <h3>Log Apple Pay automatically</h3>
           <p>Connect a shortcut once</p>
-          <div class="phone inline"><div class="screen"><img src="/moo/assets/screens/en/auto.webp" alt="" width="720" height="1564" loading="lazy" decoding="async"></div></div>
+          <div class="phone inline"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/auto.webp" data-shot="auto" aria-hidden="true"><source src="/moo/assets/video/en/auto.mp4" type="video/mp4"></video></div></div>
         </li>
       </ol>
       <div class="dots"></div>
-      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen"><img src="/moo/assets/screens/en/budget.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="budget" class="on"><img src="/moo/assets/screens/en/spend.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="spend"><img src="/moo/assets/screens/en/bills.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="bills"><img src="/moo/assets/screens/en/log.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="log"><img src="/moo/assets/screens/en/goals.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="goals"><img src="/moo/assets/screens/en/auto.webp" alt="" width="720" height="1564" loading="lazy" decoding="async" data-shot="auto"></div></div></div>
+      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen"><video muted playsinline loop preload="none" poster="/moo/assets/video/en/budget.webp" data-shot="budget" class="on" aria-hidden="true"><source src="/moo/assets/video/en/budget.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/spend.webp" data-shot="spend" aria-hidden="true"><source src="/moo/assets/video/en/spend.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/receipt.webp" data-shot="receipt" aria-hidden="true"><source src="/moo/assets/video/en/receipt.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/bills.webp" data-shot="bills" aria-hidden="true"><source src="/moo/assets/video/en/bills.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/log.webp" data-shot="log" aria-hidden="true"><source src="/moo/assets/video/en/log.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/goals.webp" data-shot="goals" aria-hidden="true"><source src="/moo/assets/video/en/goals.mp4" type="video/mp4"></video><video muted playsinline loop preload="none" poster="/moo/assets/video/en/auto.webp" data-shot="auto" aria-hidden="true"><source src="/moo/assets/video/en/auto.mp4" type="video/mp4"></video></div></div></div>
     </div>
   </section>
   <section class="mate">
