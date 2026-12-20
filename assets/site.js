@@ -211,11 +211,29 @@
   const narrow = matchMedia("(max-width: 900px)");
   let inView = false, active = steps[0]?.dataset.shot, card = 0;
 
+  // 영상 밑의 얇은 흰 줄: 돌고 있는 영상이 지난 만큼 찬다. 넓은 화면은 오른쪽 휴대폰 밑 하나, 좁은 화면은 카드마다.
+  const lines = new Map();
+  stack.forEach((v) => lines.set(v, document.querySelector(".tour-phone .play i")));
+  steps.forEach((s) => { const v = s.querySelector("video"); if (v) lines.set(v, s.querySelector(".play i")); });
+  let painting = 0;
+  const paint = () => {
+    painting = 0;
+    let again = false;
+    for (const [v, line] of lines) {
+      if (v.paused || !line) continue;
+      if (v.duration) line.style.setProperty("--p", (v.currentTime / v.duration).toFixed(4));
+      again = true;
+    }
+    if (again) painting = requestAnimationFrame(paint);
+  };
+  lines.forEach((_, v) => v.addEventListener("playing", () => { if (!painting) painting = requestAnimationFrame(paint); }));
+
   const run = (video, on) => {
     if (!on || reduce || !inView) { if (!video.paused) video.pause(); return; }
     if (video.paused) {
       video.preload = "auto";
       video.currentTime = 0;
+      lines.get(video)?.style.setProperty("--p", "0");
       video.play().catch(() => {});
     }
   };

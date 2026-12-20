@@ -88,7 +88,7 @@ TEXT = {
             ("모든 데이터는 iPhone 안에만 있습니다", "사용자가 넣은 이름, 나이, 직업, 소비 습관, 수입, 고정비, 목표, 쓴 돈, 영수증 사진은 이 iPhone 안에만 저장됩니다. 계정, 서버, 분석 도구, 광고가 없으며 개발자는 이 데이터를 볼 수 없습니다."),
             ("카메라와 영수증", "카메라는 영수증을 찍을 때만 씁니다. 영수증의 글자는 iPhone 안에서 읽으며, 사진은 앱 안에만 저장됩니다."),
             ("자동 기록", "카드 결제 문자나 Apple Pay 결제는 사용자가 직접 만든 단축어가 앱에 넘겨줄 때만 받습니다. 금액, 가게 이름, 카드 이름만 iPhone 안에서 읽습니다."),
-            ("위젯", "위젯에 보여 줄 숫자 몇 개(오늘 남은 돈 등)만 같은 iPhone 안의 앱 공용 공간에 둡니다."),
+            ("위젯", "위젯에 보여 줄 숫자 몇 개(오늘 남은 예산 등)만 같은 iPhone 안의 앱 공용 공간에 둡니다."),
             ("AI 질문 만들기", "사용자가 고른 내용을 글로 만들어 복사할 뿐, Moo가 AI 서비스로 보내지 않습니다. 이 글에는 이름, 나이, 직업, 카드사 이름을 넣지 않고 병원과 약국 이름은 가립니다. 사용자가 다른 앱에 붙여 넣은 뒤에는 그 앱의 개인정보 처리방침이 적용됩니다."),
             ("백업", "백업 파일과 CSV는 사용자가 직접 만들 때만 만들어지고, 저장할 곳도 사용자가 고릅니다. iPhone 백업(iCloud 또는 컴퓨터)을 켜 두었다면 Moo의 데이터도 그 백업에 포함됩니다."),
             ("알림", "알림은 iPhone 안에서 예약합니다. 푸시 알림 서버는 쓰지 않습니다."),
@@ -192,7 +192,7 @@ LANDING = {
         "badge": ("Download on the", "App Store"),
         "free": "Free on iPhone",
         "lang": "Language",
-        "chip": ("Saved in a year", 1020, "${n}", "en-US"),
+        "chip": ("Extra saved in a year", 1020, "${n}", "en-US"),
         "tour_title": "One daily amount. Moo does the rest.",
         "tour": [
             ("budget", "Pick a daily amount, see your year", "Moo works out how much you'll save"),
@@ -212,17 +212,18 @@ LANDING = {
         ],
         "end_title": "Start with today's amount",
         "end_sub": "Set it once, and Moo works out the rest.",
+        "faq_more": "More answers on the support page",
         "legal": "Apple, the Apple logo and App Store are trademarks of Apple Inc.",
     },
     "ko": {
         "badge": ("App Store에서", "다운로드"),
         "free": "iPhone에서 무료",
         "lang": "언어",
-        "chip": ("1년 뒤 모이는 돈", 102, "{n}만 원", "ko-KR"),
-        "tour_title": "하루 금액 하나로 시작해요",
+        "chip": ("1년이면 더 모이는 돈", 102, "{n}만 원", "ko-KR"),
+        "tour_title": "하루 예산 하나로 시작해요",
         "tour": [
-            ("budget", "하루 금액만 정하면 1년 뒤가 보여요", "얼마나 모이는지 바로 계산해요"),
-            ("spend", "금액만 누르면 기록 끝", "기록하면 오늘 남은 돈이 바로 바뀌어요"),
+            ("budget", "하루 예산만 정하면 1년 뒤가 보여요", "얼마나 모이는지 바로 계산해요"),
+            ("spend", "금액만 누르면 기록 끝", "기록하면 오늘 남은 예산이 바로 바뀌어요"),
             ("receipt", "영수증은 찍기만 하세요", "가게, 날짜, 금액을 알아서 읽어요"),
             ("bills", "월급날까지 나갈 돈을 미리 알아요", "월세, 구독, 할부, 카드값까지"),
             ("log", "지킨 날과 넘긴 날을 달력으로", "한 주를 돌아보는 리포트도 있어요"),
@@ -234,17 +235,18 @@ LANDING = {
         "points": [
             ("heart", "재정 메이트 moo", "예산을 지키면 칭찬하고, 많이 쓰면 걱정해요."),
             ("lock", "내 iPhone에만", "가입도 서버도 없어요. 기록은 iPhone 밖으로 나가지 않아요."),
-            ("bolt", "Moo 프로", "목표와 영수증 읽기는 무제한, 자동 기록까지. 7일 동안 무료로 써 보세요."),
+            ("bolt", "Moo Pro", "목표와 영수증 읽기는 무제한, 자동 기록까지. 7일 동안 무료로 써 보세요."),
         ],
         "end_title": "오늘 쓸 돈부터 정해 보세요",
         "end_sub": "한 번 정하면 나머지는 Moo가 계산해요.",
+        "faq_more": "더 궁금한 점은 지원 페이지에 있어요",
         "legal": "Apple, Apple 로고, App Store는 Apple Inc.의 상표예요.",
     },
     "ja": {
         "badge": ("App Storeから", "ダウンロード"),
         "free": "iPhoneで無料",
         "lang": "言語",
-        "chip": ("1年で貯まるお金", 102000, "¥{n}", "ja-JP"),
+        "chip": ("1年で多く貯まるお金", 102000, "¥{n}", "ja-JP"),
         "tour_title": "1日の金額を決めるところから",
         "tour": [
             ("budget", "1日の金額を決めるだけで1年後が見える", "いくら貯まるかすぐに計算"),
@@ -264,13 +266,14 @@ LANDING = {
         ],
         "end_title": "まずは今日使えるお金から",
         "end_sub": "一度決めれば、あとはMooが計算します。",
+        "faq_more": "ほかの質問はサポートページへ",
         "legal": "Apple、Appleのロゴ、App StoreはApple Inc.の商標です。",
     },
     "es": {
         "badge": ("Descárgalo en el", "App Store"),
         "free": "Gratis en iPhone",
         "lang": "Idioma",
-        "chip": ("Ahorro en un año", 1020, "{n} €", "es-ES"),
+        "chip": ("Ahorro extra en un año", 1020, "{n} €", "es-ES"),
         "tour_title": "Una cantidad diaria y Moo hace el resto",
         "tour": [
             ("budget", "Elige una cantidad diaria y mira tu año", "Moo calcula cuánto ahorrarás"),
@@ -290,6 +293,7 @@ LANDING = {
         ],
         "end_title": "Empieza por lo de hoy",
         "end_sub": "Fíjalo una vez y Moo calcula el resto.",
+        "faq_more": "Más respuestas en la página de soporte",
         "legal": "Apple, el logotipo de Apple y App Store son marcas comerciales de Apple Inc.",
     },
 }
@@ -390,10 +394,18 @@ def moo():
             f'<g class="shades">{cells(MOO_SHADES, top=MOO_SHADES_ROW)}</g></svg>')
 
 
-def phone(lang, shot, cls="", lazy=True, extra=""):
-    return (f'<div class="phone{" " + cls if cls else ""}"><div class="screen">'
-            f'<img src="/moo/assets/screens/{lang}/{shot}.webp" alt="" width="720" height="1564"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
-            f'{extra}</div></div>')
+def frame(inner, cls="", depth=False):
+    """실제 iPhone처럼: 티타늄 테두리, 검은 베젤, 옆 버튼, 유리 반사, 부드러운 그림자. depth면 옆면 두께도 그린다(기울여 보여줄 때)."""
+    side = f'<span class="side">{"<i></i>" * 12}</span>' if depth else ""
+    keys = '<b class="key action"></b><b class="key up"></b><b class="key down"></b><b class="key power"></b>'
+    return (f'<div class="phone{" " + cls if cls else ""}"><span class="cast"></span>{side}{keys}'
+            f'<div class="edge"><div class="body"><div class="screen">{inner}</div><span class="glass"></span></div></div></div>')
+
+
+def phone(lang, shot, cls="", lazy=True, extra="", depth=False):
+    img = (f'<img src="/moo/assets/screens/{lang}/{shot}.webp" alt="" width="960" height="2086"'
+           f'{" loading=\"lazy\"" if lazy else ""} decoding="async">')
+    return frame(img + extra, cls, depth)
 
 
 def clip(lang, shot, on=False):
@@ -471,7 +483,7 @@ def home(lang):
         f'          <span class="num">{i:02d}</span>\n'
         f'          <h3>{esc(title)}</h3>\n'
         f'          <p>{esc(sub)}</p>\n'
-        f'          <div class="phone inline"><div class="screen">{clip(lang, shot)}</div></div>\n'
+        f'          {frame(clip(lang, shot), "inline")}<span class="play" aria-hidden="true"><i></i></span>\n'
         f'        </li>'
         for i, (shot, title, sub) in enumerate(h["tour"], 1))
     first = h["tour"][0][0]
@@ -490,7 +502,7 @@ def home(lang):
         <div class="get reveal" style="--d:240ms">{badge(lang)}<span class="free">{esc(h['free'])}</span></div>
       </div>
       <div class="hero-phone reveal" style="--d:200ms">
-        <div class="float">{phone(lang, "home", "tilt", lazy=False)}</div>
+        <div class="float"><div class="tilt">{phone(lang, "home", "three", lazy=False, depth=True)}</div></div>
         {chip}
       </div>
     </div>
@@ -502,7 +514,7 @@ def home(lang):
 {steps}
       </ol>
       <div class="dots"></div>
-      <div class="tour-phone" aria-hidden="true"><div class="phone"><div class="screen">{stack}</div></div></div>
+      <div class="tour-phone" aria-hidden="true"><div class="hold">{frame(stack)}<span class="play"><i></i></span></div></div>
     </div>
   </section>
   <section class="mate">
@@ -523,8 +535,36 @@ def home(lang):
     <h2 class="reveal">{esc(h['end_title'])}</h2>
     <p class="reveal" style="--d:80ms">{esc(h['end_sub'])}</p>
     <div class="reveal" style="--d:160ms">{badge(lang)}</div>
-  </section>"""
+  </section>
+{faq(lang)}"""
     return layout(lang, "", t["home_title"], t["home_desc"], body)
+
+
+# 소개 페이지 맨 끝의 자주 묻는 질문: 지원 페이지의 질문 중 처음 오는 사람이 궁금해할 것만.
+FAQ_PICK = (0, 1, 2, 5, 9, 3, 7)
+
+
+def faq(lang):
+    t = TEXT[lang]
+    items = [t["faq"][i] for i in FAQ_PICK]
+    rows = "\n".join(
+        f'        <details class="reveal" style="--d:{i * 50}ms"><summary><span>{esc(q)}</span><i class="pm" aria-hidden="true"></i></summary>'
+        f'<div class="a"><p>{esc(a)}</p></div></details>'
+        for i, (q, a) in enumerate(items))
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+    ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f"""  <section class="faq" id="faq">
+    <div class="faq-in">
+      <h2 class="reveal">{esc(t['faq_title'])}</h2>
+      <div class="qa">
+{rows}
+      </div>
+      <p class="more reveal"><a class="link" href="{href(lang, 'support/')}">{esc(LANDING[lang]['faq_more'])}</a></p>
+    </div>
+    <script type="application/ld+json">{ld}</script>
+  </section>"""
+
 
 
 def doc(lang, title, lead, items, extra="", updated=""):
