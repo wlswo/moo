@@ -45,7 +45,7 @@ body {
 /* 한국어만 낱말 중간에서 줄을 바꾸지 않는다. 일본어에 걸면 줄이 넘친다. */
 html:lang(ko) body { word-break: keep-all; }
 /* 일본어 제목은 말 덩어리로 줄을 바꾼다(지원하는 브라우저만). */
-html:lang(ja) :is(h1, h2, h3, .sub, .lede, .small, .ln, .cards li > p, .grid p, .points p, .shot p, .rows p, .qa .a p, .table td, .table th) { word-break: auto-phrase; }
+html:lang(ja) :is(h1, h2, h3, .sub, .lede, .small, .ln, .cards li > p, .grid p, .points p, .shot p, .rows p, .qa .a p, .table td, .table th, .steps p, .guide dd, .guide dt, .next p) { word-break: auto-phrase; }
 a { color: inherit; }
 img { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
@@ -496,6 +496,34 @@ img { max-width: 100%; }
 .box dt { font-weight: 600; padding-top: 18px; }
 .box dd { margin: 4px 0 0; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
 .box dd:last-child { border-bottom: 0; }
+
+/* 안내 페이지: 순서 옆에 휴대폰 */
+.guide { max-width: 880px; text-wrap: pretty; }
+.guide :is(h1, h2, h3, .lead), .next p { text-wrap: balance; }
+.guide h2 { font-size: 22px; letter-spacing: -.02em; margin: 56px 0 14px; }
+.guide .kicker a { text-decoration: none; }
+.guide .kicker a:hover { color: var(--ink); }
+.ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--ink-2); }
+.ready li { display: flex; gap: 10px; }
+.ready .ic { width: 18px; height: 18px; margin-top: 4px; }
+.how { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: start; }
+.how .phone { --w: 268px; position: sticky; top: 96px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 26px 46px; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--lime); color: var(--ink); font: 600 13px/1 var(--mono);
+}
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 13.5px; top: 34px; bottom: 6px; width: 1px; background: var(--line); }
+.steps h3 { margin: 0; font-size: 17px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+.steps p { margin: 4px 0 0; }
+.next { margin-top: 72px; text-align: center; }
+.next h2 { font-size: 26px; font-weight: 500; margin: 0 0 8px; }
+.next .get { justify-content: center; margin: 22px 0 14px; }
+@media (max-width: 720px) {
+  .how { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .how .phone { --w: 240px; position: relative; top: 0; margin: 0 auto; }
+}
 .link { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 
 /* 바닥 */

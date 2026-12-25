@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아이폰 가계부 자동 입력, 단축어로 카드 문자 기록하는 법 | Moo</title>
+  <meta name="description" content="카드 결제 문자가 오면 아이폰 가계부에 저절로 적히게 하는 방법이에요. 단축어 자동화를 한 번만 만들면 돼요. 연결하는 순서와 기록이 안 될 때 볼 것을 정리했어요.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wlswo.me/moo/ko/guide/auto-log/">
+  <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/">
+  <link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/">
+  <link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/">
+  <link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="icon" href="/moo/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="https://wlswo.me/moo/ko/guide/auto-log/">
+  <meta property="og:title" content="아이폰 가계부 자동 입력, 단축어로 카드 문자 기록하는 법 | Moo">
+  <meta property="og:description" content="카드 결제 문자가 오면 아이폰 가계부에 저절로 적히게 하는 방법이에요. 단축어 자동화를 한 번만 만들면 돼요. 연결하는 순서와 기록이 안 될 때 볼 것을 정리했어요.">
+  <meta property="og:image" content="https://wlswo.me/moo/assets/og/ko.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moo", "item": "https://wlswo.me/moo/ko/"}, {"@type": "ListItem", "position": 2, "name": "자동 기록 연결하기", "item": "https://wlswo.me/moo/ko/guide/auto-log/"}]}</script>
+  <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/moo/assets/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/moo/assets/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/moo/ko/" translate="no"><img src="/moo/assets/icon.png" alt="" width="30" height="30">Moo</a>
+    <nav class="links"><a href="/moo/ko/#features">기능</a><a href="/moo/ko/#pricing">요금제</a><a href="/moo/ko/#faq">자주 묻는 질문</a><a href="/moo/ko/support/">지원</a></nav>
+    <details class="lang">
+      <summary aria-label="언어"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3z"/></svg><span>한국어</span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 10-5 5-5-5"/></svg></summary>
+      <div class="menu" translate="no">
+        <ul>
+          <li><a href="/moo/guide/auto-log/" lang="en" hreflang="en">English</a></li>
+          <li><a href="/moo/ko/guide/auto-log/" lang="ko" hreflang="ko" aria-current="true">한국어<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="/moo/ja/guide/auto-log/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/moo/es/guide/auto-log/" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </details>
+    <a class="cta" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+  </header>
+  <main class="page doc guide">
+    <p class="kicker"><a href="/moo/ko/">Moo</a> / 안내</p>
+    <h1>아이폰 가계부 자동 입력, 단축어 하나면 돼요</h1>
+    <p class="lead"><span class="ln">카드 결제 문자가 오면 Moo가 가게와 금액을 읽어서 적어 줘요.</span> <span class="ln">iPhone의 단축어 앱에서 자동화를 한 번만 만들면 돼요.</span></p>
+    <h2>시작하기 전에</h2>
+    <ul class="ready"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>iOS 17 이상인 iPhone과 Moo가 필요해요</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="ln">카드사에서 결제 문자를 받고 있어야 해요.</span> <span class="ln">카드 앱 알림만 받는다면 카드사에서 문자 알림을 켜 주세요.</span></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="ln">자동 기록은 Moo Pro 기능이에요.</span> <span class="ln">처음 7일은 무료예요.</span></span></li></ul>
+    <h2>연결하는 순서</h2>
+    <div class="how">
+      <ol class="steps">
+        <li><h3>Moo에서 자동 기록 화면으로 가기</h3><p><span class="ln">마이에서 ‘카드 결제 문자 자동 기록’⁠을 누르고 ‘단축어 열기’⁠를 눌러요.</span> <span class="ln">새 자동화를 만드는 화면으로 바로 넘어가요.</span></p></li>
+        <li><h3>‘메시지’ 고르기</h3><p>언제 실행할지 고르는 목록에서 ‘메시지’⁠를 골라요.</p></li>
+        <li><h3>‘Web발신’ 붙여넣기</h3><p><span class="ln">‘메시지 포함 내용’⁠에 Web발신을 넣고 ‘즉시 실행’⁠을 골라요.</span> <span class="ln">카드 결제 문자에는 이 말이 붙어 있어서 카드마다 따로 만들지 않아도 돼요.</span> <span class="ln">Moo에서 넘어왔다면 이미 복사돼 있어요.</span></p></li>
+        <li><h3>새로운 단축어 만들기</h3><p>‘새로운 단축어 생성’⁠을 누르고 Moo를 찾아 ‘Moo에 넣기’⁠를 골라요.</p></li>
+        <li><h3>받은 문자 이어 주기</h3><p><span class="ln">흐린 ‘카드 결제 문자’⁠를 누르고 키보드 위의 ‘단축어 입력’⁠을 골라요.</span> <span class="ln">저절로 이어지지 않으니 꼭 눌러 주세요.</span></p></li>
+        <li><h3>다음 결제 때 확인하기</h3><p>카드로 결제한 뒤 Moo의 자동 기록 화면에 ‘연결됐어요’⁠와 마지막 문자가 보이면 끝이에요.</p></li>
+      </ol>
+      <div class="phone"><span class="cast"></span><b class="key action"></b><b class="key up"></b><b class="key down"></b><b class="key power"></b><div class="edge"><div class="body"><div class="screen"><img src="/moo/assets/video/ko/auto.webp" alt="카드 결제 문자 자동 기록이 연결된 Moo 화면. 확인할 결제와 연결하는 방법이 보여요" width="880" height="1912"></div><span class="glass"></span></div></div></div>
+    </div>
+    <h2>이렇게 적혀요</h2>
+    <div class="box">
+      <dl>
+        <dt>승인</dt>
+        <dd>가게와 금액을 쓴 돈으로 바로 기록해요.</dd>
+        <dt>승인 취소</dt>
+        <dd>같은 결제를 찾아서 지워요.</dd>
+        <dt>할부</dt>
+        <dd>개월 수까지 기록해요.</dd>
+        <dt>해외 결제</dt>
+        <dd><span class="ln">원화로 얼마인지 물어봐요.</span> <span class="ln">환율을 어림잡아 넣지 않아요.</span></dd>
+        <dt>체크카드</dt>
+        <dd>현금, 체크로 기록해요.</dd>
+        <dt>광고와 인증번호</dt>
+        <dd>읽지 않고 넘어가요.</dd>
+      </dl>
+    </div>
+    <h2>기록이 안 될 때</h2>
+    <div class="box">
+      <dl>
+        <dt>목록에서 Moo를 찾을 수 없어요</dt>
+        <dd><span class="ln">‘새로운 단축어 생성’⁠을 먼저 누른 뒤에 Moo를 찾아 주세요.</span> <span class="ln">자동화 화면에서 바로 찾으면 나오지 않아요.</span></dd>
+        <dt>문자가 왔는데 적히지 않았어요</dt>
+        <dd><span class="ln">자동화가 ‘즉시 실행’⁠으로 되어 있는지 봐 주세요.</span> <span class="ln">실행하기 전에 묻게 되어 있으면 알림을 눌러야 적혀요.</span> <span class="ln">‘카드 결제 문자’ 자리에 ‘단축어 입력’⁠이 들어 있는지도 확인해 주세요.</span></dd>
+        <dt>어떤 카드를 읽나요?</dt>
+        <dd><span class="ln">신한, KB국민, 삼성, 현대, 롯데, 우리, 하나, NH농협을 비롯한 국내 카드의 결제 문자를 읽어요.</span> <span class="ln">읽지 못한 문자는 자동 기록 화면에 모아 둬요.</span></dd>
+        <dt>문자 내용이 밖으로 나가나요?</dt>
+        <dd>금액, 가게 이름, 카드 이름만 읽고, 읽는 일은 iPhone 안에서 해요.</dd>
+        <dt>영수증도 찍으면 두 번 적히나요?</dt>
+        <dd>같은 결제는 하나로 합쳐서 한 번만 남겨요.</dd>
+      </dl>
+    </div>
+    <div class="next">
+      <h2>적는 일이 줄면 예산만 보면 돼요</h2>
+      <p>하루 예산을 정해 두면 결제할 때마다 오늘 남은 예산이 바로 바뀌어요.</p>
+      <div class="get"><a class="store" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>App Store에서</small><strong>다운로드</strong></span></a></div>
+      <p><a class="link" href="/moo/ko/">Moo가 하는 일 모두 보기</a></p>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <a class="brand" href="/moo/ko/" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
+      <nav class="cols">
+        <div><h4>앱</h4><a href="/moo/ko/#features">기능</a><a href="/moo/ko/#pricing">요금제</a><a href="/moo/ko/#faq">자주 묻는 질문</a><a href="https://apps.apple.com/app/id6849076683" translate="no">App Store</a></div>
+        <div><h4>도움</h4><a href="/moo/ko/support/">지원</a><a href="/moo/ko/guide/auto-log/">자동 기록 연결하기</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
+        <div><h4>약관</h4><a href="/moo/ko/privacy/">개인정보 처리방침</a></div>
+      </nav>
+    </div>
+    <p class="fine">&copy; 2026 Moo. Apple, Apple 로고, App Store는 Apple Inc.의 상표예요.</p>
+  </footer>
+</body>
+</html>

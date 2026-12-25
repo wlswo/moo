@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moo: tu agente IA de gastos</title>
-  <meta name="description" content="Di lo que gastaste y moo lo registra. Pregunta si puedes comprar algo y responde según tu presupuesto. Tus registros se guardan en tu iPhone.">
+  <title>Moo: app de control de gastos con IA para iPhone</title>
+  <meta name="description" content="Registra tus gastos hablando o con una foto del recibo y mira cuánto puedes gastar al día. Sin conectar tu banco, sin registro y sin anuncios. Tus registros se guardan en tu iPhone.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://wlswo.me/moo/es/">
   <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/">
@@ -14,10 +14,21 @@
   <link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/">
   <link rel="icon" href="/moo/assets/favicon.png">
   <link rel="apple-touch-icon" href="/moo/assets/icon.png">
-  <meta property="og:title" content="Moo: tu agente IA de gastos">
-  <meta property="og:description" content="Di lo que gastaste y moo lo registra. Pregunta si puedes comprar algo y responde según tu presupuesto. Tus registros se guardan en tu iPhone.">
-  <meta property="og:image" content="https://wlswo.me/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="https://wlswo.me/moo/es/">
+  <meta property="og:title" content="Moo: app de control de gastos con IA para iPhone">
+  <meta property="og:description" content="Registra tus gastos hablando o con una foto del recibo y mira cuánto puedes gastar al día. Sin conectar tu banco, sin registro y sin anuncios. Tus registros se guardan en tu iPhone.">
+  <meta property="og:image" content="https://wlswo.me/moo/assets/og/es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6849076683">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Moo", "url": "https://wlswo.me/moo/es/", "description": "Registra tus gastos hablando o con una foto del recibo y mira cuánto puedes gastar al día. Sin conectar tu banco, sin registro y sin anuncios. Tus registros se guardan en tu iPhone.", "inLanguage": "es", "image": "https://wlswo.me/moo/assets/icon.png", "operatingSystem": "iOS 17.0", "applicationCategory": "FinanceApplication", "installUrl": "https://apps.apple.com/app/id6849076683", "featureList": ["Presupuesto diario", "Registro por chat", "Lectura de recibos", "Gastos fijos y suscripciones", "Registro automático", "Metas", "Calendario e informe semanal", "Widget", "Resumen de la mañana"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
   <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}</script>
@@ -159,7 +170,7 @@
     <div class="side">
       <h2 class="reveal">Preguntas frecuentes <span>Lo que se pregunta antes de instalar</span></h2>
       <div class="get reveal" style="--d:70ms"><a class="store" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Descárgalo en el</small><strong>App Store</strong></span></a></div>
-      <p class="more reveal" style="--d:140ms"><a class="link" href="/moo/es/support/">Más en la página de soporte</a></p>
+      <p class="more reveal" style="--d:140ms"><a class="link" href="/moo/es/support/">Más en la página de soporte</a><br><a class="link" href="/moo/es/guide/auto-log/">Cómo registrar Apple Pay con un atajo</a></p>
     </div>
     <div class="qa">
       <details class="reveal" style="--d:0ms"><summary><span>¿Cómo se calcula mi presupuesto diario?</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">Moo toma tus ingresos, resta tus gastos fijos y lo que quieres ahorrar, y calcula lo máximo que puedes gastar cada día.</span> <span class="ln">Toca “Ver base del cálculo” en la tarjeta de Inicio para ver cada paso.</span></p></div></details>
@@ -178,7 +189,7 @@
       <a class="brand" href="/moo/es/" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
       <nav class="cols">
         <div><h4>App</h4><a href="/moo/es/#features">Funciones</a><a href="/moo/es/#pricing">Precios</a><a href="/moo/es/#faq">Preguntas frecuentes</a><a href="https://apps.apple.com/app/id6849076683" translate="no">App Store</a></div>
-        <div><h4>Ayuda</h4><a href="/moo/es/support/">Soporte</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
+        <div><h4>Ayuda</h4><a href="/moo/es/support/">Soporte</a><a href="/moo/es/guide/auto-log/">Configurar el registro automático</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
         <div><h4>Legal</h4><a href="/moo/es/privacy/">Privacidad</a></div>
       </nav>
     </div>

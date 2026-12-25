@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatic expense tracker for iPhone: log Apple Pay | Moo</title>
+  <meta name="description" content="Set up one iPhone Shortcuts automation and every Apple Pay purchase is logged as spending, with the store and amount. Step by step, plus what to check if it doesn&#x27;t work.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/">
+  <link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/">
+  <link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/">
+  <link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="icon" href="/moo/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="https://wlswo.me/moo/guide/auto-log/">
+  <meta property="og:title" content="Automatic expense tracker for iPhone: log Apple Pay | Moo">
+  <meta property="og:description" content="Set up one iPhone Shortcuts automation and every Apple Pay purchase is logged as spending, with the store and amount. Step by step, plus what to check if it doesn&#x27;t work.">
+  <meta property="og:image" content="https://wlswo.me/moo/assets/og/en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moo", "item": "https://wlswo.me/moo/"}, {"@type": "ListItem", "position": 2, "name": "Set up auto-logging", "item": "https://wlswo.me/moo/guide/auto-log/"}]}</script>
+  <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/moo/assets/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/moo/assets/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/moo/" translate="no"><img src="/moo/assets/icon.png" alt="" width="30" height="30">Moo</a>
+    <nav class="links"><a href="/moo/#features">Features</a><a href="/moo/#pricing">Pricing</a><a href="/moo/#faq">FAQ</a><a href="/moo/support/">Support</a></nav>
+    <details class="lang">
+      <summary aria-label="Language"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3z"/></svg><span>English</span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 10-5 5-5-5"/></svg></summary>
+      <div class="menu" translate="no">
+        <ul>
+          <li><a href="/moo/guide/auto-log/" lang="en" hreflang="en" aria-current="true">English<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+          <li><a href="/moo/ko/guide/auto-log/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="/moo/ja/guide/auto-log/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/moo/es/guide/auto-log/" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </div>
+    </details>
+    <a class="cta" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+  </header>
+  <main class="page doc guide">
+    <p class="kicker"><a href="/moo/">Moo</a> / Guide</p>
+    <h1>Log Apple Pay automatically with one iPhone shortcut</h1>
+    <p class="lead"><span class="ln">Pay with Apple Pay and Moo logs the store and amount for you.</span> <span class="ln">You set up one automation in the Shortcuts app, once.</span> <span class="ln">There's no bank account to link.</span></p>
+    <h2>Before you start</h2>
+    <ul class="ready"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>An iPhone with iOS 17 or later, and Moo</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>At least one card in Apple Wallet</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="ln">Auto-logging is a Moo Pro feature.</span> <span class="ln">The first 7 days are free.</span></span></li></ul>
+    <h2>How to set it up</h2>
+    <div class="how">
+      <ol class="steps">
+        <li><h3>Open auto-logging in Moo</h3><p><span class="ln">In the Me tab, tap “Auto-log Apple Pay”, then “Open Shortcuts”.</span> <span class="ln">A new automation opens.</span></p></li>
+        <li><h3>Choose “Wallet”</h3><p><span class="ln">On iOS 17 and 18 it's called “Transaction”.</span> <span class="ln">Choose all your cards, and choose “Run Immediately” too.</span></p></li>
+        <li><h3>Create a new shortcut</h3><p>Tap “Create New Shortcut”, find Moo and choose “Add payment to Moo”.</p></li>
+        <li><h3>Connect the amount and store</h3><p><span class="ln">Tap the faded “Amount” and “Store”.</span> <span class="ln">Under “Shortcut Input”, choose the amount for one and the merchant for the other.</span></p></li>
+        <li><h3>Check it with your next payment</h3><p>After you pay with Apple Pay, the auto-logging screen in Moo says “Connected” and shows the last payment.</p></li>
+      </ol>
+      <div class="phone"><span class="cast"></span><b class="key action"></b><b class="key up"></b><b class="key down"></b><b class="key power"></b><div class="edge"><div class="body"><div class="screen"><img src="/moo/assets/video/en/auto.webp" alt="Moo&#x27;s auto-logging screen, connected, with the steps to set up the shortcut" width="880" height="1912"></div><span class="glass"></span></div></div></div>
+    </div>
+    <h2>What gets logged</h2>
+    <div class="box">
+      <dl>
+        <dt>Apple Pay purchases</dt>
+        <dd>The store and amount are logged as spending right away.</dd>
+        <dt>Another currency</dt>
+        <dd><span class="ln">Moo asks how much to log.</span> <span class="ln">It doesn't guess the exchange rate.</span></dd>
+        <dt>No amount</dt>
+        <dd>If the amount can't be read, the payment goes to your to-check list.</dd>
+        <dt>Not included</dt>
+        <dd><span class="ln">Payments with a physical card, or with a card number typed in online, don't come in.</span> <span class="ln">Snap the receipt or just tell moo.</span></dd>
+      </dl>
+    </div>
+    <h2>If something doesn't work</h2>
+    <div class="box">
+      <dl>
+        <dt>I can't find Moo in the list</dt>
+        <dd><span class="ln">Tap “Create New Shortcut” first, then search for Moo.</span> <span class="ln">Open Moo once if you've just installed it.</span></dd>
+        <dt>I paid, but nothing was logged</dt>
+        <dd><span class="ln">Check that the automation is set to “Run Immediately”.</span> <span class="ln">If it asks before running, nothing is logged until you tap the notification.</span> <span class="ln">Also check that the amount and store are connected to “Shortcut Input”.</span></dd>
+        <dt>Do I need to link my bank?</dt>
+        <dd><span class="ln">No, Moo doesn't connect to bank accounts.</span> <span class="ln">The shortcut passes only the payment to the app, and it's read on your iPhone.</span></dd>
+        <dt>Will a receipt be logged twice?</dt>
+        <dd>No, if the same payment also comes in as a receipt, the two are merged.</dd>
+      </dl>
+    </div>
+    <div class="next">
+      <h2>Start with a daily budget</h2>
+      <p>Once spending logs itself, all that's left is to check what you can still spend today.</p>
+      <div class="get"><a class="store" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a></div>
+      <p><a class="link" href="/moo/">See everything Moo does</a></p>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <a class="brand" href="/moo/" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
+      <nav class="cols">
+        <div><h4>App</h4><a href="/moo/#features">Features</a><a href="/moo/#pricing">Pricing</a><a href="/moo/#faq">FAQ</a><a href="https://apps.apple.com/app/id6849076683" translate="no">App Store</a></div>
+        <div><h4>Help</h4><a href="/moo/support/">Support</a><a href="/moo/guide/auto-log/">Set up auto-logging</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
+        <div><h4>Legal</h4><a href="/moo/privacy/">Privacy</a></div>
+      </nav>
+    </div>
+    <p class="fine">&copy; 2026 Moo. Apple, the Apple logo and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>

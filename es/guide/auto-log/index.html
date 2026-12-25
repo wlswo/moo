@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control de gastos en iPhone: Apple Pay con un atajo | Moo</title>
+  <meta name="description" content="Crea una automatización en Atajos y cada pago con Apple Pay se registra como gasto, con la tienda y el importe. Paso a paso, y qué revisar si no funciona.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://wlswo.me/moo/es/guide/auto-log/">
+  <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/">
+  <link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/">
+  <link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/">
+  <link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/">
+  <link rel="icon" href="/moo/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="https://wlswo.me/moo/es/guide/auto-log/">
+  <meta property="og:title" content="Control de gastos en iPhone: Apple Pay con un atajo | Moo">
+  <meta property="og:description" content="Crea una automatización en Atajos y cada pago con Apple Pay se registra como gasto, con la tienda y el importe. Paso a paso, y qué revisar si no funciona.">
+  <meta property="og:image" content="https://wlswo.me/moo/assets/og/es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moo", "item": "https://wlswo.me/moo/es/"}, {"@type": "ListItem", "position": 2, "name": "Configurar el registro automático", "item": "https://wlswo.me/moo/es/guide/auto-log/"}]}</script>
+  <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/moo/assets/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/moo/assets/site.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/moo/es/" translate="no"><img src="/moo/assets/icon.png" alt="" width="30" height="30">Moo</a>
+    <nav class="links"><a href="/moo/es/#features">Funciones</a><a href="/moo/es/#pricing">Precios</a><a href="/moo/es/#faq">Preguntas frecuentes</a><a href="/moo/es/support/">Soporte</a></nav>
+    <details class="lang">
+      <summary aria-label="Idioma"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3z"/></svg><span>Español</span><svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 10-5 5-5-5"/></svg></summary>
+      <div class="menu" translate="no">
+        <ul>
+          <li><a href="/moo/guide/auto-log/" lang="en" hreflang="en">English</a></li>
+          <li><a href="/moo/ko/guide/auto-log/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="/moo/ja/guide/auto-log/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="/moo/es/guide/auto-log/" lang="es" hreflang="es" aria-current="true">Español<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li>
+        </ul>
+      </div>
+    </details>
+    <a class="cta" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+  </header>
+  <main class="page doc guide">
+    <p class="kicker"><a href="/moo/es/">Moo</a> / Guía</p>
+    <h1>Registra tus gastos solo con un atajo de iPhone</h1>
+    <p class="lead"><span class="ln">Pagas con Apple Pay y Moo registra la tienda y el importe.</span> <span class="ln">Solo tienes que crear una automatización en la app Atajos, una vez.</span> <span class="ln">No hace falta conectar tu banco.</span></p>
+    <h2>Antes de empezar</h2>
+    <ul class="ready"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Un iPhone con iOS 17 o posterior, y Moo</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Al menos una tarjeta en Wallet</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><span class="ln">El registro automático es una función de Moo Pro.</span> <span class="ln">Los primeros 7 días son gratis.</span></span></li></ul>
+    <h2>Cómo configurarlo</h2>
+    <div class="how">
+      <ol class="steps">
+        <li><h3>Abre el registro automático en Moo</h3><p><span class="ln">En la pestaña Yo, toca “Registro automático de Apple Pay” y luego “Abrir Atajos”.</span> <span class="ln">Pasas a una automatización nueva.</span></p></li>
+        <li><h3>Elige “Wallet”</h3><p><span class="ln">En iOS 17 y 18 se llama “Transacción”.</span> <span class="ln">Elige todas las tarjetas y también “Ejecutar inmediatamente”.</span></p></li>
+        <li><h3>Crea un atajo nuevo</h3><p>Toca “Crear atajo nuevo”, busca Moo y elige “Añadir pago a Moo”.</p></li>
+        <li><h3>Conecta el importe y la tienda</h3><p><span class="ln">Toca “Importe” y “Tienda”, que aparecen en gris.</span> <span class="ln">En “Entrada del atajo”, elige el importe para uno y el comercio para el otro.</span></p></li>
+        <li><h3>Compruébalo con tu próximo pago</h3><p>Después de pagar con Apple Pay, la pantalla de registro automático de Moo muestra “Conectado” y el último pago.</p></li>
+      </ol>
+      <div class="phone"><span class="cast"></span><b class="key action"></b><b class="key up"></b><b class="key down"></b><b class="key power"></b><div class="edge"><div class="body"><div class="screen"><img src="/moo/assets/video/es/auto.webp" alt="Pantalla de registro automático de Moo, conectada, con los pasos para configurar el atajo" width="880" height="1912"></div><span class="glass"></span></div></div></div>
+    </div>
+    <h2>Qué se registra</h2>
+    <div class="box">
+      <dl>
+        <dt>Pagos con Apple Pay</dt>
+        <dd>La tienda y el importe se registran al momento como gasto.</dd>
+        <dt>Otra moneda</dt>
+        <dd><span class="ln">Moo te pregunta cuánto registrar.</span> <span class="ln">No calcula el cambio a ojo.</span></dd>
+        <dt>Sin importe</dt>
+        <dd>Si no se puede leer el importe, el pago va a la lista por revisar.</dd>
+        <dt>Lo que no entra</dt>
+        <dd><span class="ln">No entran los pagos con la tarjeta física ni los hechos online con el número de tarjeta.</span> <span class="ln">Haz una foto del recibo o díselo a moo.</span></dd>
+      </dl>
+    </div>
+    <h2>Si algo no funciona</h2>
+    <div class="box">
+      <dl>
+        <dt>No encuentro Moo en la lista</dt>
+        <dd><span class="ln">Toca primero “Crear atajo nuevo” y busca Moo después.</span> <span class="ln">Si acabas de instalarlo, ábrelo una vez.</span></dd>
+        <dt>He pagado y no se ha registrado nada</dt>
+        <dd><span class="ln">Comprueba que la automatización esté en “Ejecutar inmediatamente”.</span> <span class="ln">Si pregunta antes de ejecutarse, no se registra nada hasta que toques el aviso.</span> <span class="ln">Revisa también que el importe y la tienda estén conectados a “Entrada del atajo”.</span></dd>
+        <dt>¿Tengo que conectar mi banco?</dt>
+        <dd><span class="ln">No, Moo no se conecta a cuentas bancarias.</span> <span class="ln">El atajo solo pasa el pago a la app, y se lee en tu iPhone.</span></dd>
+        <dt>¿Se registra dos veces si añado el recibo?</dt>
+        <dd>No, si el mismo pago entra también con un recibo, se unen en uno.</dd>
+      </dl>
+    </div>
+    <div class="next">
+      <h2>Empieza con un presupuesto diario</h2>
+      <p>Cuando los gastos se registran solos, solo queda mirar cuánto puedes gastar hoy.</p>
+      <div class="get"><a class="store" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Descárgalo en el</small><strong>App Store</strong></span></a></div>
+      <p><a class="link" href="/moo/es/">Ver todo lo que hace Moo</a></p>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <a class="brand" href="/moo/es/" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
+      <nav class="cols">
+        <div><h4>App</h4><a href="/moo/es/#features">Funciones</a><a href="/moo/es/#pricing">Precios</a><a href="/moo/es/#faq">Preguntas frecuentes</a><a href="https://apps.apple.com/app/id6849076683" translate="no">App Store</a></div>
+        <div><h4>Ayuda</h4><a href="/moo/es/support/">Soporte</a><a href="/moo/es/guide/auto-log/">Configurar el registro automático</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
+        <div><h4>Legal</h4><a href="/moo/es/privacy/">Privacidad</a></div>
+      </nav>
+    </div>
+    <p class="fine">&copy; 2026 Moo. Apple, el logotipo de Apple y App Store son marcas comerciales de Apple Inc.</p>
+  </footer>
+</body>
+</html>

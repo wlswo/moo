@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moo: 私だけのAI家計エージェント</title>
-  <meta name="description" content="使ったお金を話すとmooが記録して、買っても大丈夫か聞くと予算を見て答えます。記録はiPhoneに保存されます。">
+  <title>Moo: 話すだけで記録できるAI家計簿アプリ</title>
+  <meta name="description" content="使ったお金を話すか、レシートを撮るだけで記録できるiPhoneの家計簿アプリ。1日の予算、固定費とサブスクの管理、Apple Payの自動記録まで。登録不要、無料で始められます。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://wlswo.me/moo/ja/">
   <link rel="alternate" hreflang="en" href="https://wlswo.me/moo/">
@@ -14,10 +14,21 @@
   <link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/">
   <link rel="icon" href="/moo/assets/favicon.png">
   <link rel="apple-touch-icon" href="/moo/assets/icon.png">
-  <meta property="og:title" content="Moo: 私だけのAI家計エージェント">
-  <meta property="og:description" content="使ったお金を話すとmooが記録して、買っても大丈夫か聞くと予算を見て答えます。記録はiPhoneに保存されます。">
-  <meta property="og:image" content="https://wlswo.me/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="https://wlswo.me/moo/ja/">
+  <meta property="og:title" content="Moo: 話すだけで記録できるAI家計簿アプリ">
+  <meta property="og:description" content="使ったお金を話すか、レシートを撮るだけで記録できるiPhoneの家計簿アプリ。1日の予算、固定費とサブスクの管理、Apple Payの自動記録まで。登録不要、無料で始められます。">
+  <meta property="og:image" content="https://wlswo.me/moo/assets/og/ja.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-itunes-app" content="app-id=6849076683">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Moo", "url": "https://wlswo.me/moo/ja/", "description": "使ったお金を話すか、レシートを撮るだけで記録できるiPhoneの家計簿アプリ。1日の予算、固定費とサブスクの管理、Apple Payの自動記録まで。登録不要、無料で始められます。", "inLanguage": "ja", "image": "https://wlswo.me/moo/assets/icon.png", "operatingSystem": "iOS 17.0", "applicationCategory": "FinanceApplication", "installUrl": "https://apps.apple.com/app/id6849076683", "featureList": ["1日の予算", "会話で記録", "レシート読み取り", "固定費とサブスク", "自動記録", "目標", "カレンダーと週間レポート", "ウィジェット", "朝のブリーフィング"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
   <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}</script>
@@ -159,10 +170,10 @@
     <div class="side">
       <h2 class="reveal">よくある質問 <span>インストールの前に気になること</span></h2>
       <div class="get reveal" style="--d:70ms"><a class="store" href="https://apps.apple.com/app/id6849076683" translate="no"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>App Storeから</small><strong>ダウンロード</strong></span></a></div>
-      <p class="more reveal" style="--d:140ms"><a class="link" href="/moo/ja/support/">サポートページでもっと見る</a></p>
+      <p class="more reveal" style="--d:140ms"><a class="link" href="/moo/ja/support/">サポートページでもっと見る</a><br><a class="link" href="/moo/ja/guide/auto-log/">Apple Payをショートカットで自動記録する方法</a></p>
     </div>
     <div class="qa">
-      <details class="reveal" style="--d:0ms"><summary><span>1日の予算はどうやって決まりますか？</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">収入から固定費と貯めたい金額を引き、残りの生活費で1日に最大いくらまで使えるかを計算します。</span> <span class="ln">ホームのカードの「計算の基準を見る」で、計算の流れをすべて確認できます。</span></p></div></details>
+      <details class="reveal" style="--d:0ms"><summary><span>1日の予算はどうやって決まりますか？</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">収入から固定費と貯めたい金額を引き、残りの生活費で1日に最大いくらまで使えるかを計算します。</span> <span class="ln">ホームのカードの「計算の基準を見る」⁠で、計算の流れをすべて確認できます。</span></p></div></details>
       <details class="reveal" style="--d:40ms"><summary><span>使わなかったお金はどうなりますか？</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">翌日には繰り越しません。</span> <span class="ln">給料日に、残ったお金を貯金に加えます。</span></p></div></details>
       <details class="reveal" style="--d:80ms"><summary><span>無料版とMoo Proの違いは？</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">無料で、1日の予算、手入力の記録、カレンダーと週間レポート、固定費とサブスクの管理、目標1つ、レシート月3枚が使えます。</span> <span class="ln">Moo Proでは、レシートと目標の制限がなくなり、分割払いとカードの引き落とし、自動記録、将来の資産、買い方の比較、支出の分析が使えます。</span> <span class="ln">最初の7日間は無料です。</span> <span class="ln">mooとの会話は無料で少し試せます。</span> <span class="ln">Moo Proでは会話での記録、Moo AI Proでは相談と記憶も使えます。</span> <span class="ln">Moo AI ProにはMoo Proの機能がすべて含まれます。</span> <span class="ln">プランごとに1週間に使える量が決まっています。</span></p></div></details>
       <details class="reveal" style="--d:120ms"><summary><span>支払いを自動で記録するには？</span><i class="pm" aria-hidden="true"></i></summary><div class="a"><p><span class="ln">マイ、Apple Payの支払いを自動記録で、ショートカットをつなぐ手順に従ってください。</span> <span class="ln">Moo Proの機能です。</span></p></div></details>
@@ -178,7 +189,7 @@
       <a class="brand" href="/moo/ja/" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
       <nav class="cols">
         <div><h4>アプリ</h4><a href="/moo/ja/#features">機能</a><a href="/moo/ja/#pricing">料金</a><a href="/moo/ja/#faq">よくある質問</a><a href="https://apps.apple.com/app/id6849076683" translate="no">App Store</a></div>
-        <div><h4>サポート</h4><a href="/moo/ja/support/">サポート</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
+        <div><h4>サポート</h4><a href="/moo/ja/support/">サポート</a><a href="/moo/ja/guide/auto-log/">自動記録の設定方法</a><a href="mailto:moo@wlswo.me">moo@wlswo.me</a></div>
         <div><h4>規約</h4><a href="/moo/ja/privacy/">プライバシーポリシー</a></div>
       </nav>
     </div>

@@ -5,6 +5,7 @@
 GitHub Pages가 main 브랜치의 이 폴더를 그대로 보여 준다(빌드 단계 없음).
 가운뎃점은 쓰지 않는다(앱과 같은 규칙).
 """
+import datetime
 import html
 import json
 import pathlib
@@ -16,13 +17,15 @@ STORE = "https://apps.apple.com/app/id6849076683"
 MAIL = "moo@wlswo.me"
 LANGS = ["en", "ko", "ja", "es"]
 NAMES = {"en": "English", "ko": "한국어", "ja": "日本語", "es": "Español"}
-PAGES = ["", "support/", "privacy/"]
+GUIDE_PAGE = "guide/auto-log/"
+PAGES = ["", GUIDE_PAGE, "support/", "privacy/"]
+LOCALES = {"en": "en_US", "ko": "ko_KR", "ja": "ja_JP", "es": "es_ES"}
 
 TEXT = {
     "en": {
         "nav": ("Support", "Privacy"),
-        "home_title": "Moo: AI Agent Spending Mate",
-        "home_desc": "Say what you spent and moo logs it. Ask if you can buy something and moo answers from your budget. Your records are stored on your iPhone.",
+        "home_title": "Moo: AI Budget App and Expense Tracker for iPhone",
+        "home_desc": "Log spending by chat or a receipt photo and see what you can spend each day. No bank account to link, no sign-up, no ads. Your records are stored on your iPhone.",
         "support_title": "Support",
         "support_lead": "Moo is a budget app: set your daily amount first and see how much you'll have by payday and in a year.",
         "support_mail": "Email <a class=\"link\" href=\"mailto:{m}\">{m}</a>. We usually reply within a few days. In the app: Me, Settings, Contact us.",
@@ -63,8 +66,8 @@ TEXT = {
     },
     "ko": {
         "nav": ("지원", "개인정보 처리방침"),
-        "home_title": "Moo: 나만의 AI Agent 소비 메이트",
-        "home_desc": "쓴 돈을 말하면 moo가 적고, 사도 되는지 물어보면 내 예산을 보고 답해요. 기록은 내 iPhone에 저장돼요.",
+        "home_title": "Moo: 말하면 적어 주는 AI 가계부 앱",
+        "home_desc": "쓴 돈을 말하거나 영수증을 찍으면 적히는 아이폰 가계부 앱이에요. 카드 결제 문자 자동 기록, 하루 예산, 고정비와 구독 관리까지. 가입 없이 무료로 시작해요.",
         "support_title": "지원",
         "support_lead": "Moo는 하루에 쓸 돈을 먼저 정하면 월급날까지, 1년 뒤에 얼마가 모이는지 보여주는 가계부예요.",
         "support_mail": "<a class=\"link\" href=\"mailto:{m}\">{m}</a>로 보내 주세요. 보통 며칠 안에 답장드려요. 앱에서는 마이, 설정, 문의하기에서 보낼 수 있어요.",
@@ -105,8 +108,8 @@ TEXT = {
     },
     "ja": {
         "nav": ("サポート", "プライバシーポリシー"),
-        "home_title": "Moo: 私だけのAI家計エージェント",
-        "home_desc": "使ったお金を話すとmooが記録して、買っても大丈夫か聞くと予算を見て答えます。記録はiPhoneに保存されます。",
+        "home_title": "Moo: 話すだけで記録できるAI家計簿アプリ",
+        "home_desc": "使ったお金を話すか、レシートを撮るだけで記録できるiPhoneの家計簿アプリ。1日の予算、固定費とサブスクの管理、Apple Payの自動記録まで。登録不要、無料で始められます。",
         "support_title": "サポート",
         "support_lead": "Mooは、1日に使う金額を先に決めると、給料日までと1年後にいくら貯まるかがわかる家計簿アプリです。",
         "support_mail": "<a class=\"link\" href=\"mailto:{m}\">{m}</a> までお送りください。通常、数日以内にお返事します。アプリでは、マイ、設定、お問い合わせから送れます。",
@@ -147,8 +150,8 @@ TEXT = {
     },
     "es": {
         "nav": ("Soporte", "Privacidad"),
-        "home_title": "Moo: tu agente IA de gastos",
-        "home_desc": "Di lo que gastaste y moo lo registra. Pregunta si puedes comprar algo y responde según tu presupuesto. Tus registros se guardan en tu iPhone.",
+        "home_title": "Moo: app de control de gastos con IA para iPhone",
+        "home_desc": "Registra tus gastos hablando o con una foto del recibo y mira cuánto puedes gastar al día. Sin conectar tu banco, sin registro y sin anuncios. Tus registros se guardan en tu iPhone.",
         "support_title": "Soporte",
         "support_lead": "Moo es una app de presupuesto: decide primero cuánto gastar al día y mira cuánto tendrás el día de pago y en un año.",
         "support_mail": "Escribe a <a class=\"link\" href=\"mailto:{m}\">{m}</a>. Solemos responder en unos días. En la app: Yo, Ajustes, Contactar.",
@@ -575,6 +578,164 @@ LANDING = {
 }
 
 # 줄 아이콘(24칸). 앱 아이콘과 같은 굵기와 둥근 끝으로 그렸다.
+# 안내 페이지(guide/auto-log/): 검색해서 들어오는 사람을 위한 글. 순서와 이름은 앱의 자동 기록 화면(앱 레포 Auto/AutoView.swift)과 같게 쓴다.
+#   shot 옆에 steps, 그 아래 rows(이렇게 적혀요), faq(안 될 때). 한국어는 카드 결제 문자, 다른 언어는 Apple Pay다.
+GUIDE = {
+    "en": {
+        "link": "Set up auto-logging",
+        "home_link": "How to log Apple Pay with a shortcut",
+        "crumb": "Guide",
+        "title": "Automatic expense tracker for iPhone: log Apple Pay",
+        "desc": "Set up one iPhone Shortcuts automation and every Apple Pay purchase is logged as spending, with the store and amount. Step by step, plus what to check if it doesn't work.",
+        "h1": "Log Apple Pay automatically with one iPhone shortcut",
+        "lead": "Pay with Apple Pay and Moo logs the store and amount for you. You set up one automation in the Shortcuts app, once. There's no bank account to link.",
+        "before_title": "Before you start",
+        "before": ["An iPhone with iOS 17 or later, and Moo", "At least one card in Apple Wallet", "Auto-logging is a Moo Pro feature. The first 7 days are free."],
+        "steps_title": "How to set it up",
+        "steps": [
+            ("Open auto-logging in Moo", "In the Me tab, tap “Auto-log Apple Pay”, then “Open Shortcuts”. A new automation opens."),
+            ("Choose “Wallet”", "On iOS 17 and 18 it's called “Transaction”. Choose all your cards, and choose “Run Immediately” too."),
+            ("Create a new shortcut", "Tap “Create New Shortcut”, find Moo and choose “Add payment to Moo”."),
+            ("Connect the amount and store", "Tap the faded “Amount” and “Store”. Under “Shortcut Input”, choose the amount for one and the merchant for the other."),
+            ("Check it with your next payment", "After you pay with Apple Pay, the auto-logging screen in Moo says “Connected” and shows the last payment."),
+        ],
+        "alt": "Moo's auto-logging screen, connected, with the steps to set up the shortcut",
+        "rows_title": "What gets logged",
+        "rows": [
+            ("Apple Pay purchases", "The store and amount are logged as spending right away."),
+            ("Another currency", "Moo asks how much to log. It doesn't guess the exchange rate."),
+            ("No amount", "If the amount can't be read, the payment goes to your to-check list."),
+            ("Not included", "Payments with a physical card, or with a card number typed in online, don't come in. Snap the receipt or just tell moo."),
+        ],
+        "faq_title": "If something doesn't work",
+        "faq": [
+            ("I can't find Moo in the list", "Tap “Create New Shortcut” first, then search for Moo. Open Moo once if you've just installed it."),
+            ("I paid, but nothing was logged", "Check that the automation is set to “Run Immediately”. If it asks before running, nothing is logged until you tap the notification. Also check that the amount and store are connected to “Shortcut Input”."),
+            ("Do I need to link my bank?", "No, Moo doesn't connect to bank accounts. The shortcut passes only the payment to the app, and it's read on your iPhone."),
+            ("Will a receipt be logged twice?", "No, if the same payment also comes in as a receipt, the two are merged."),
+        ],
+        "end": "Start with a daily budget",
+        "end_sub": "Once spending logs itself, all that's left is to check what you can still spend today.",
+        "more": "See everything Moo does",
+    },
+    "ko": {
+        "link": "자동 기록 연결하기",
+        "home_link": "카드 문자 자동 기록, 연결하는 법",
+        "crumb": "안내",
+        "title": "아이폰 가계부 자동 입력, 단축어로 카드 문자 기록하는 법",
+        "desc": "카드 결제 문자가 오면 아이폰 가계부에 저절로 적히게 하는 방법이에요. 단축어 자동화를 한 번만 만들면 돼요. 연결하는 순서와 기록이 안 될 때 볼 것을 정리했어요.",
+        "h1": "아이폰 가계부 자동 입력, 단축어 하나면 돼요",
+        "lead": "카드 결제 문자가 오면 Moo가 가게와 금액을 읽어서 적어 줘요. iPhone의 단축어 앱에서 자동화를 한 번만 만들면 돼요.",
+        "before_title": "시작하기 전에",
+        "before": ["iOS 17 이상인 iPhone과 Moo가 필요해요", "카드사에서 결제 문자를 받고 있어야 해요. 카드 앱 알림만 받는다면 카드사에서 문자 알림을 켜 주세요.", "자동 기록은 Moo Pro 기능이에요. 처음 7일은 무료예요."],
+        "steps_title": "연결하는 순서",
+        "steps": [
+            ("Moo에서 자동 기록 화면으로 가기", "마이에서 ‘카드 결제 문자 자동 기록’을 누르고 ‘단축어 열기’를 눌러요. 새 자동화를 만드는 화면으로 바로 넘어가요."),
+            ("‘메시지’ 고르기", "언제 실행할지 고르는 목록에서 ‘메시지’를 골라요."),
+            ("‘Web발신’ 붙여넣기", "‘메시지 포함 내용’에 Web발신을 넣고 ‘즉시 실행’을 골라요. 카드 결제 문자에는 이 말이 붙어 있어서 카드마다 따로 만들지 않아도 돼요. Moo에서 넘어왔다면 이미 복사돼 있어요."),
+            ("새로운 단축어 만들기", "‘새로운 단축어 생성’을 누르고 Moo를 찾아 ‘Moo에 넣기’를 골라요."),
+            ("받은 문자 이어 주기", "흐린 ‘카드 결제 문자’를 누르고 키보드 위의 ‘단축어 입력’을 골라요. 저절로 이어지지 않으니 꼭 눌러 주세요."),
+            ("다음 결제 때 확인하기", "카드로 결제한 뒤 Moo의 자동 기록 화면에 ‘연결됐어요’와 마지막 문자가 보이면 끝이에요."),
+        ],
+        "alt": "카드 결제 문자 자동 기록이 연결된 Moo 화면. 확인할 결제와 연결하는 방법이 보여요",
+        "rows_title": "이렇게 적혀요",
+        "rows": [
+            ("승인", "가게와 금액을 쓴 돈으로 바로 기록해요."),
+            ("승인 취소", "같은 결제를 찾아서 지워요."),
+            ("할부", "개월 수까지 기록해요."),
+            ("해외 결제", "원화로 얼마인지 물어봐요. 환율을 어림잡아 넣지 않아요."),
+            ("체크카드", "현금, 체크로 기록해요."),
+            ("광고와 인증번호", "읽지 않고 넘어가요."),
+        ],
+        "faq_title": "기록이 안 될 때",
+        "faq": [
+            ("목록에서 Moo를 찾을 수 없어요", "‘새로운 단축어 생성’을 먼저 누른 뒤에 Moo를 찾아 주세요. 자동화 화면에서 바로 찾으면 나오지 않아요."),
+            ("문자가 왔는데 적히지 않았어요", "자동화가 ‘즉시 실행’으로 되어 있는지 봐 주세요. 실행하기 전에 묻게 되어 있으면 알림을 눌러야 적혀요. ‘카드 결제 문자’ 자리에 ‘단축어 입력’이 들어 있는지도 확인해 주세요."),
+            ("어떤 카드를 읽나요?", "신한, KB국민, 삼성, 현대, 롯데, 우리, 하나, NH농협을 비롯한 국내 카드의 결제 문자를 읽어요. 읽지 못한 문자는 자동 기록 화면에 모아 둬요."),
+            ("문자 내용이 밖으로 나가나요?", "금액, 가게 이름, 카드 이름만 읽고, 읽는 일은 iPhone 안에서 해요."),
+            ("영수증도 찍으면 두 번 적히나요?", "같은 결제는 하나로 합쳐서 한 번만 남겨요."),
+        ],
+        "end": "적는 일이 줄면 예산만 보면 돼요",
+        "end_sub": "하루 예산을 정해 두면 결제할 때마다 오늘 남은 예산이 바로 바뀌어요.",
+        "more": "Moo가 하는 일 모두 보기",
+    },
+    "ja": {
+        "link": "自動記録の設定方法",
+        "home_link": "Apple Payをショートカットで自動記録する方法",
+        "crumb": "ガイド",
+        "title": "iPhoneのショートカットで家計簿を自動入力する方法",
+        "desc": "Apple Payで支払うと、お店と金額が家計簿に自動で記録されるようにする方法です。ショートカットのオートメーションを一度作るだけ。設定の手順と、記録されないときの確認点をまとめました。",
+        "h1": "家計簿の自動入力は、ショートカットひとつで",
+        "lead": "Apple Payで支払うと、Mooがお店と金額を記録します。iPhoneの「ショートカット」アプリでオートメーションを一度作るだけです。銀行口座の連携はいりません。",
+        "before_title": "はじめる前に",
+        "before": ["iOS 17以降のiPhoneとMoo", "ウォレットに登録したカード", "自動記録はMoo Proの機能です。最初の7日間は無料です。"],
+        "steps_title": "設定の手順",
+        "steps": [
+            ("Mooで自動記録の画面を開く", "「マイ」で「Apple Payの支払いを自動記録」をタップし、「ショートカットを開く」をタップします。新しいオートメーションの画面に移ります。"),
+            ("「ウォレット」を選ぶ", "iOS 17と18では「取引」という名前です。カードをすべて選び、「すぐに実行」も選びます。"),
+            ("新しいショートカットを作る", "「新規ショートカットを作成」をタップし、Mooを探して「Mooに支払いを追加」を選びます。"),
+            ("金額とお店をつなぐ", "薄く表示された「金額」と「お店」をタップし、「ショートカットの入力」からそれぞれ金額と加盟店を選びます。"),
+            ("次の支払いで確認する", "Apple Payで支払ったあと、Mooの自動記録の画面に「つながりました」と最後の支払いが表示されれば完了です。"),
+        ],
+        "alt": "自動記録がつながったMooの画面。確認する支払いと、つなぎ方の手順が表示されています",
+        "rows_title": "記録される内容",
+        "rows": [
+            ("Apple Payの支払い", "お店と金額を、使ったお金としてすぐに記録します。"),
+            ("外貨の支払い", "いくらで記録するかを聞きます。為替レートを推測して入れることはありません。"),
+            ("金額なし", "金額を読み取れないときは、確認リストにまとめます。"),
+            ("記録されないもの", "実物のカードでの支払いと、オンラインでカード番号を入力した支払いは入りません。レシートを撮るか、mooに話してください。"),
+        ],
+        "faq_title": "うまくいかないとき",
+        "faq": [
+            ("一覧にMooが見つかりません", "先に「新規ショートカットを作成」をタップしてから、Mooを探してください。インストールしたばかりのときは、Mooを一度開いてください。"),
+            ("支払ったのに記録されません", "オートメーションが「すぐに実行」になっているか確認してください。実行前に確認する設定だと、通知をタップするまで記録されません。金額とお店に「ショートカットの入力」が入っているかも確認してください。"),
+            ("銀行口座の連携は必要ですか？", "いいえ、Mooは銀行口座に接続しません。ショートカットが渡した支払いだけを、iPhoneの中で読み取ります。"),
+            ("レシートも撮ると二重に記録されますか？", "いいえ、同じ支払いはひとつにまとめます。"),
+        ],
+        "end": "記録が減れば、予算を見るだけ",
+        "end_sub": "1日の予算を決めておくと、支払うたびに今日の残りの予算がすぐに変わります。",
+        "more": "Mooの機能をすべて見る",
+    },
+    "es": {
+        "link": "Configurar el registro automático",
+        "home_link": "Cómo registrar Apple Pay con un atajo",
+        "crumb": "Guía",
+        "title": "Control de gastos en iPhone: Apple Pay con un atajo",
+        "desc": "Crea una automatización en Atajos y cada pago con Apple Pay se registra como gasto, con la tienda y el importe. Paso a paso, y qué revisar si no funciona.",
+        "h1": "Registra tus gastos solo con un atajo de iPhone",
+        "lead": "Pagas con Apple Pay y Moo registra la tienda y el importe. Solo tienes que crear una automatización en la app Atajos, una vez. No hace falta conectar tu banco.",
+        "before_title": "Antes de empezar",
+        "before": ["Un iPhone con iOS 17 o posterior, y Moo", "Al menos una tarjeta en Wallet", "El registro automático es una función de Moo Pro. Los primeros 7 días son gratis."],
+        "steps_title": "Cómo configurarlo",
+        "steps": [
+            ("Abre el registro automático en Moo", "En la pestaña Yo, toca “Registro automático de Apple Pay” y luego “Abrir Atajos”. Pasas a una automatización nueva."),
+            ("Elige “Wallet”", "En iOS 17 y 18 se llama “Transacción”. Elige todas las tarjetas y también “Ejecutar inmediatamente”."),
+            ("Crea un atajo nuevo", "Toca “Crear atajo nuevo”, busca Moo y elige “Añadir pago a Moo”."),
+            ("Conecta el importe y la tienda", "Toca “Importe” y “Tienda”, que aparecen en gris. En “Entrada del atajo”, elige el importe para uno y el comercio para el otro."),
+            ("Compruébalo con tu próximo pago", "Después de pagar con Apple Pay, la pantalla de registro automático de Moo muestra “Conectado” y el último pago."),
+        ],
+        "alt": "Pantalla de registro automático de Moo, conectada, con los pasos para configurar el atajo",
+        "rows_title": "Qué se registra",
+        "rows": [
+            ("Pagos con Apple Pay", "La tienda y el importe se registran al momento como gasto."),
+            ("Otra moneda", "Moo te pregunta cuánto registrar. No calcula el cambio a ojo."),
+            ("Sin importe", "Si no se puede leer el importe, el pago va a la lista por revisar."),
+            ("Lo que no entra", "No entran los pagos con la tarjeta física ni los hechos online con el número de tarjeta. Haz una foto del recibo o díselo a moo."),
+        ],
+        "faq_title": "Si algo no funciona",
+        "faq": [
+            ("No encuentro Moo en la lista", "Toca primero “Crear atajo nuevo” y busca Moo después. Si acabas de instalarlo, ábrelo una vez."),
+            ("He pagado y no se ha registrado nada", "Comprueba que la automatización esté en “Ejecutar inmediatamente”. Si pregunta antes de ejecutarse, no se registra nada hasta que toques el aviso. Revisa también que el importe y la tienda estén conectados a “Entrada del atajo”."),
+            ("¿Tengo que conectar mi banco?", "No, Moo no se conecta a cuentas bancarias. El atajo solo pasa el pago a la app, y se lee en tu iPhone."),
+            ("¿Se registra dos veces si añado el recibo?", "No, si el mismo pago entra también con un recibo, se unen en uno."),
+        ],
+        "end": "Empieza con un presupuesto diario",
+        "end_sub": "Cuando los gastos se registran solos, solo queda mirar cuánto puedes gastar hoy.",
+        "more": "Ver todo lo que hace Moo",
+    },
+}
+
+
 ICONS = {
     "heart": '<path d="M17 4c-3.2 0-5 2.667-5 4 0-1.333-1.8-4-5-4S3 6.667 3 8c0 7 9 12 9 12s9-5 9-12c0-1.333-.8-4-4-4z"/>',
     "lock": '<path d="M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2m-8 0V7a4 4 0 0 1 4-4v0a4 4 0 0 1 4 4v3m-8 0h8m-4 4v3"/>',
@@ -761,6 +922,7 @@ def chat(lang):
 
 def lines(text):
     """문장마다 줄을 바꾼다(한 문장이면 그대로). 줄 하나가 좁은 칸에서 다시 접히는 것은 브라우저에 맡긴다."""
+    text = re.sub("([’」])(?=[가-힣ぁ-ん])", "\\1\u2060", text)   # 따옴표 뒤의 조사가 혼자 다음 줄로 떨어지지 않게
     parts = [p for p in re.split(r"(?<=[.!?])\s+|(?<=[。！？])(?=[^\s」』）)])", text) if p]
     if len(parts) < 2:
         return esc(text)
@@ -772,7 +934,31 @@ def two(pair):
     return f'{esc(pair[0])} <span>{esc(pair[1])}</span>'
 
 
-def layout(lang, page, title, desc, body):
+def linked(data):
+    """검색엔진이 읽는 구조화 데이터(JSON-LD) 한 덩이."""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
+def app_data(lang):
+    """앱 정보. 가격은 요금제의 무료 줄에서 온다. 별점은 진짜 리뷰가 생기기 전에는 넣지 않는다."""
+    t, h = TEXT[lang], LANDING[lang]
+    currency = {"en": "USD", "ko": "KRW", "ja": "JPY", "es": "EUR"}[lang]
+    return linked({
+        "@type": "MobileApplication", "name": "Moo", "url": url(lang, ""), "description": t["home_desc"], "inLanguage": lang,
+        "image": f"{SITE}/assets/icon.png", "operatingSystem": "iOS 17.0", "applicationCategory": "FinanceApplication",
+        "installUrl": STORE, "featureList": [name for _, name, _ in h["all"]],
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": currency}})
+
+
+def trail(lang, page, name):
+    """검색 결과의 주소 자리에 보이는 길: Moo > 이 페이지."""
+    return linked({"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Moo", "item": url(lang, "")},
+        {"@type": "ListItem", "position": 2, "name": name, "item": url(lang, page)}]})
+
+
+def layout(lang, page, title, desc, body, data=""):
     t, h = TEXT[lang], LANDING[lang]
     alternates = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{url(l, page)}">' for l in LANGS)
     choices = "\n".join(
@@ -782,6 +968,7 @@ def layout(lang, page, title, desc, body):
     # 소개 페이지는 처음 들어올 때 한 번(탭을 닫기 전까지) 앱 스플래시처럼 로고를 그린다.
     intro_check = (';try{if(!sessionStorage.getItem("moo-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)'
                    'document.documentElement.classList.add("intro-on")}catch(e){}') if page == "" else ""
+    locales = "\n".join(f'  <meta property="og:locale:alternate" content="{LOCALES[l]}">' for l in LANGS if l != lang)
     year = "2026"
     phone_js = '\n  <script src="/moo/assets/phone.js" defer></script>' if page == "" else ""
     home_at = href(lang, "")
@@ -800,9 +987,18 @@ def layout(lang, page, title, desc, body):
   <link rel="alternate" hreflang="x-default" href="{url('en', page)}">
   <link rel="icon" href="/moo/assets/favicon.png">
   <link rel="apple-touch-icon" href="/moo/assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moo">
+  <meta property="og:url" content="{url(lang, page)}">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
-  <meta property="og:image" content="{SITE}/assets/icon.png">{app_meta}
+  <meta property="og:image" content="{SITE}/assets/og/{lang}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="{LOCALES[lang]}">
+{locales}
+  <meta name="twitter:card" content="summary_large_image">{app_meta}
+  {data}
   <link rel="preload" href="/moo/assets/JetBrainsMono-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/moo/assets/site.css">
   <script>document.documentElement.classList.add("js"){intro_check}</script>
@@ -828,7 +1024,7 @@ def layout(lang, page, title, desc, body):
       <a class="brand" href="{home_at}" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
       <nav class="cols">
         <div><h4>{esc(app)}</h4><a href="{home_at}#features">{esc(features)}</a><a href="{home_at}#pricing">{esc(pricing)}</a><a href="{home_at}#faq">{esc(questions)}</a><a href="{STORE}" translate="no">App Store</a></div>
-        <div><h4>{esc(help_)}</h4><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
+        <div><h4>{esc(help_)}</h4><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, GUIDE_PAGE)}">{esc(GUIDE[lang]['link'])}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
         <div><h4>{esc(legal)}</h4><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a></div>
       </nav>
     </div>
@@ -983,7 +1179,7 @@ def home(lang):
   </section>
 {faq(lang)}
   </main>"""
-    return layout(lang, "", t["home_title"], t["home_desc"], body)
+    return layout(lang, "", t["home_title"], t["home_desc"], body, app_data(lang))
 
 
 # 소개 페이지 맨 끝의 자주 묻는 질문: 지원 페이지의 질문 중 처음 오는 사람이 궁금해할 것만.
@@ -997,19 +1193,18 @@ def faq(lang):
         f'      <details class="reveal" style="--d:{i * 40}ms"><summary><span>{esc(q)}</span><i class="pm" aria-hidden="true"></i></summary>'
         f'<div class="a"><p>{lines(a)}</p></div></details>'
         for i, (q, a) in enumerate(items))
-    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
-    ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    ld = linked({"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]})
     return f"""  <section class="faq two" id="faq">
     <div class="side">
       <h2 class="reveal">{esc(t['faq_title'])} <span>{esc(h['end_title'])}</span></h2>
       <div class="get reveal" style="--d:70ms">{badge(lang)}</div>
-      <p class="more reveal" style="--d:140ms"><a class="link" href="{href(lang, 'support/')}">{esc(h['faq_more'])}</a></p>
+      <p class="more reveal" style="--d:140ms"><a class="link" href="{href(lang, 'support/')}">{esc(h['faq_more'])}</a><br><a class="link" href="{href(lang, GUIDE_PAGE)}">{esc(GUIDE[lang]['home_link'])}</a></p>
     </div>
     <div class="qa">
 {rows}
     </div>
-    <script type="application/ld+json">{ld}</script>
+    {ld}
   </section>"""
 
 
@@ -1027,32 +1222,90 @@ def doc(lang, title, lead, items, extra="", updated=""):
   </main>"""
 
 
+def guide(lang):
+    """검색해서 들어오는 사람을 위한 안내: 결제를 단축어로 자동 기록하기."""
+    g = GUIDE[lang]
+    before = "".join(f"<li>{icon('check')}<span>{lines(x)}</span></li>" for x in g["before"])
+    steps = "\n".join(f'        <li><h3>{esc(a)}</h3><p>{lines(b)}</p></li>' for a, b in g["steps"])
+    def rows(items):
+        return "\n".join(f"        <dt>{esc(a)}</dt>\n        <dd>{lines(b)}</dd>" for a, b in items)
+    shot = f'<img src="/moo/assets/video/{lang}/auto.webp" alt="{html.escape(g["alt"])}" width="880" height="1912">'
+    body = f"""  <main class="page doc guide">
+    <p class="kicker"><a href="{href(lang, '')}">Moo</a> / {esc(g['crumb'])}</p>
+    <h1>{esc(g['h1'])}</h1>
+    <p class="lead">{lines(g['lead'])}</p>
+    <h2>{esc(g['before_title'])}</h2>
+    <ul class="ready">{before}</ul>
+    <h2>{esc(g['steps_title'])}</h2>
+    <div class="how">
+      <ol class="steps">
+{steps}
+      </ol>
+      {frame(shot)}
+    </div>
+    <h2>{esc(g['rows_title'])}</h2>
+    <div class="box">
+      <dl>
+{rows(g['rows'])}
+      </dl>
+    </div>
+    <h2>{esc(g['faq_title'])}</h2>
+    <div class="box">
+      <dl>
+{rows(g['faq'])}
+      </dl>
+    </div>
+    <div class="next">
+      <h2>{esc(g['end'])}</h2>
+      <p>{lines(g['end_sub'])}</p>
+      <div class="get">{badge(lang)}</div>
+      <p><a class="link" href="{href(lang, '')}">{esc(g['more'])}</a></p>
+    </div>
+  </main>"""
+    return layout(lang, GUIDE_PAGE, f'{g["title"]} | Moo', g["desc"], body, trail(lang, GUIDE_PAGE, g["link"]))
+
+
 def support(lang):
     t = TEXT[lang]
     extra = f'\n    <p>{t["support_mail"].format(m=MAIL)}</p>\n    <h2>{esc(t["faq_title"])}</h2>'
     body = doc(lang, t["support_title"], t["support_lead"], t["faq"], extra)
-    return layout(lang, "support/", f'{t["support_title"]}, Moo', t["support_lead"], body)
+    return layout(lang, "support/", f'{t["support_title"]}, Moo', t["support_lead"], body, trail(lang, "support/", t["support_title"]))
 
 
 def privacy(lang):
     t = TEXT[lang]
     body = doc(lang, t["privacy_title"], t["privacy_lead"], t["privacy"], updated=t["updated"])
     body = body.replace("  </main>", f'    <h2>{esc(t["contact"])}</h2>\n    <p><a class="link" href="mailto:{MAIL}">{MAIL}</a></p>\n  </main>')
-    return layout(lang, "privacy/", f'{t["privacy_title"]}, Moo', t["privacy_lead"], body)
+    return layout(lang, "privacy/", f'{t["privacy_title"]}, Moo', t["privacy_lead"], body, trail(lang, "privacy/", t["privacy_title"]))
+
+
+def dates():
+    """지난 사이트맵에 적힌 페이지마다의 고친 날."""
+    old = ROOT / "sitemap.xml"
+    return dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", old.read_text())) if old.exists() else {}
 
 
 def main():
+    was, today = dates(), datetime.date.today().isoformat()
+    entries = []
     for lang in LANGS:
         base = ROOT if lang == "en" else ROOT / lang
-        for page, make in zip(PAGES, (home, support, privacy)):
+        for page, make in zip(PAGES, (home, guide, support, privacy)):
             folder = base / page
             folder.mkdir(parents=True, exist_ok=True)
             text = make(lang)
             assert "·" not in text, (lang, page)
-            (folder / "index.html").write_text(text)
-    urls = "\n".join(f"  <url><loc>{url(l, p)}</loc></url>" for l in LANGS for p in PAGES)
-    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
-    print(json.dumps({l: [url(l, p) for p in PAGES] for l in LANGS}, ensure_ascii=False, indent=1))
+            file, at = folder / "index.html", url(lang, page)
+            # 고친 날은 글이 정말 바뀌었을 때만 오늘로 옮긴다. 검색엔진은 거짓 날짜를 믿지 않는다.
+            same = file.exists() and file.read_text() == text
+            file.write_text(text)
+            others = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, page)}"/>' for l in LANGS)
+            entries.append(f"  <url><loc>{at}</loc>\n    <lastmod>{was.get(at, today) if same else today}</lastmod>\n    {others}"
+                           f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", page)}"/></url>')
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n")
+    print(f"{len(entries)}쪽을 만들었다")
 
 
-main()
+if __name__ == "__main__":
+    main()

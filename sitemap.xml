@@ -1,15 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wlswo.me/moo/</loc></url>
-  <url><loc>https://wlswo.me/moo/support/</loc></url>
-  <url><loc>https://wlswo.me/moo/privacy/</loc></url>
-  <url><loc>https://wlswo.me/moo/ko/</loc></url>
-  <url><loc>https://wlswo.me/moo/ko/support/</loc></url>
-  <url><loc>https://wlswo.me/moo/ko/privacy/</loc></url>
-  <url><loc>https://wlswo.me/moo/ja/</loc></url>
-  <url><loc>https://wlswo.me/moo/ja/support/</loc></url>
-  <url><loc>https://wlswo.me/moo/ja/privacy/</loc></url>
-  <url><loc>https://wlswo.me/moo/es/</loc></url>
-  <url><loc>https://wlswo.me/moo/es/support/</loc></url>
-  <url><loc>https://wlswo.me/moo/es/privacy/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://wlswo.me/moo/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/"/></url>
+  <url><loc>https://wlswo.me/moo/guide/auto-log/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/"/></url>
+  <url><loc>https://wlswo.me/moo/support/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/support/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/support/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/support/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/support/"/></url>
+  <url><loc>https://wlswo.me/moo/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/privacy/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/privacy/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/privacy/"/></url>
+  <url><loc>https://wlswo.me/moo/ko/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/"/></url>
+  <url><loc>https://wlswo.me/moo/ko/guide/auto-log/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/"/></url>
+  <url><loc>https://wlswo.me/moo/ko/support/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/support/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/support/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/support/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/support/"/></url>
+  <url><loc>https://wlswo.me/moo/ko/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/privacy/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/privacy/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/privacy/"/></url>
+  <url><loc>https://wlswo.me/moo/ja/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/"/></url>
+  <url><loc>https://wlswo.me/moo/ja/guide/auto-log/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/"/></url>
+  <url><loc>https://wlswo.me/moo/ja/support/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/support/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/support/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/support/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/support/"/></url>
+  <url><loc>https://wlswo.me/moo/ja/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/privacy/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/privacy/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/privacy/"/></url>
+  <url><loc>https://wlswo.me/moo/es/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/"/></url>
+  <url><loc>https://wlswo.me/moo/es/guide/auto-log/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/guide/auto-log/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/guide/auto-log/"/></url>
+  <url><loc>https://wlswo.me/moo/es/support/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/support/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/support/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/support/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/support/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/support/"/></url>
+  <url><loc>https://wlswo.me/moo/es/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wlswo.me/moo/privacy/"/><xhtml:link rel="alternate" hreflang="ko" href="https://wlswo.me/moo/ko/privacy/"/><xhtml:link rel="alternate" hreflang="ja" href="https://wlswo.me/moo/ja/privacy/"/><xhtml:link rel="alternate" hreflang="es" href="https://wlswo.me/moo/es/privacy/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://wlswo.me/moo/privacy/"/></url>
 </urlset>
