@@ -2,6 +2,8 @@
 
 https://wlswo.me/moo/ : Moo(나만의 AI Agent 소비 메이트: Moo) 앱의 소개, 지원, 개인정보 처리방침. 영어(기본), 한국어, 일본어, 스페인어.
 
+소개와 자동 기록 안내는 https://wlswo.cloud/moo/ 가 원본이다(`build.py`의 `SITE`). main에 올린 뒤 marketing/tools-site에서 `deploy/apps.sh moo`를 돌려야 그쪽에도 반영된다. 지원과 처리방침은 스토어와 앱에 적힌 wlswo.me 주소가 원본이다(`PAPERS`).
+
 `wlswo.me`는 `wlswo.github.io`의 커스텀 도메인이라 이 레포(`moo`)는 `wlswo.me/moo/`에서 열린다.
 
 - 글은 모두 `build.py`의 `TEXT`에 있다. 고친 뒤 `python3 -I build.py`를 돌리고 올린다.

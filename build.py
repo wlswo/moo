@@ -12,7 +12,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-SITE = "https://wlswo.me/moo"
+SITE = "https://wlswo.cloud/moo"  # 소개와 안내의 원본 주소. marketing/tools-site/deploy/apps.sh 가 여기에 올린다
+PAPERS = "https://wlswo.me/moo"  # 지원과 개인정보 처리방침은 스토어와 앱에 적힌 이 주소가 원본이다
 STORE = ""  # 출시한 뒤 https://apps.apple.com/app/id6849076683 을 적으면 받기 버튼이 나온다.
 MAIL = "moo@wlswo.me"
 LANGS = ["en", "ko", "ja", "es"]
@@ -812,7 +813,7 @@ STATUS = ('<svg viewBox="0 0 68 14" aria-hidden="true"><g fill="currentColor"><r
 
 
 def url(lang, page):
-    return f"{SITE}/{'' if lang == 'en' else lang + '/'}{page}"
+    return f"{PAPERS if page in ('support/', 'privacy/') else SITE}/{'' if lang == 'en' else lang + '/'}{page}"
 
 
 def href(lang, page):
@@ -1026,7 +1027,7 @@ def layout(lang, page, title, desc, body, data=""):
       <a class="brand" href="{home_at}" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
       <nav class="cols">
         <div><h4>{esc(app)}</h4><a href="{home_at}#features">{esc(features)}</a><a href="{home_at}#pricing">{esc(pricing)}</a><a href="{home_at}#faq">{esc(questions)}</a>{f'<a href="{STORE}" translate="no">App Store</a>' if STORE else ""}</div>
-        <div><h4>{esc(help_)}</h4><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, GUIDE_PAGE)}">{esc(GUIDE[lang]['link'])}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
+        <div><h4>{esc(help_)}</h4><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, GUIDE_PAGE)}">{esc(GUIDE[lang]['link'])}</a>{'<a href="https://wlswo.cloud/tools/living-budget/">생활비 계산기</a>' if lang == "ko" else ""}<a href="mailto:{MAIL}">{MAIL}</a></div>
         <div><h4>{esc(legal)}</h4><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a></div>
       </nav>
     </div>
@@ -1302,6 +1303,8 @@ def main():
             same = file.exists() and file.read_text() == text
             file.write_text(text)
             others = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, page)}"/>' for l in LANGS)
+            if not at.startswith(SITE):
+                continue  # 사이트맵에는 원본이 wlswo.cloud인 쪽만 적는다
             entries.append(f"  <url><loc>{at}</loc>\n    <lastmod>{was.get(at, today) if same else today}</lastmod>\n    {others}"
                            f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", page)}"/></url>')
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
