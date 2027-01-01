@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SITE = "https://wlswo.me/moo"
-STORE = "https://apps.apple.com/app/id6849076683"
+STORE = ""  # 출시한 뒤 https://apps.apple.com/app/id6849076683 을 적으면 받기 버튼이 나온다.
 MAIL = "moo@wlswo.me"
 LANGS = ["en", "ko", "ja", "es"]
 NAMES = {"en": "English", "ko": "한국어", "ja": "日本語", "es": "Español"}
@@ -832,6 +832,8 @@ def apple():
 
 
 def badge(lang):
+    if not STORE:
+        return ""
     small, big = LANDING[lang]["badge"]
     return f'<a class="store" href="{STORE}" translate="no">{apple()}<span><small>{esc(small)}</small><strong>{esc(big)}</strong></span></a>'
 
@@ -947,7 +949,7 @@ def app_data(lang):
     return linked({
         "@type": "MobileApplication", "name": "Moo", "url": url(lang, ""), "description": t["home_desc"], "inLanguage": lang,
         "image": f"{SITE}/assets/icon.png", "operatingSystem": "iOS 17.0", "applicationCategory": "FinanceApplication",
-        "installUrl": STORE, "featureList": [name for _, name, _ in h["all"]],
+        **({"installUrl": STORE} if STORE else {}), "featureList": [name for _, name, _ in h["all"]],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": currency}})
 
 
@@ -1016,14 +1018,14 @@ def layout(lang, page, title, desc, body, data=""):
         </ul>
       </div>
     </details>
-    <a class="cta" href="{STORE}" translate="no">{apple()}App Store</a>
+    {f'<a class="cta" href="{STORE}" translate="no">{apple()}App Store</a>' if STORE else ""}
   </header>
 {body}
   <footer class="foot">
     <div class="foot-in">
       <a class="brand" href="{home_at}" translate="no"><img src="/moo/assets/icon.png" alt="" width="26" height="26">Moo</a>
       <nav class="cols">
-        <div><h4>{esc(app)}</h4><a href="{home_at}#features">{esc(features)}</a><a href="{home_at}#pricing">{esc(pricing)}</a><a href="{home_at}#faq">{esc(questions)}</a><a href="{STORE}" translate="no">App Store</a></div>
+        <div><h4>{esc(app)}</h4><a href="{home_at}#features">{esc(features)}</a><a href="{home_at}#pricing">{esc(pricing)}</a><a href="{home_at}#faq">{esc(questions)}</a>{f'<a href="{STORE}" translate="no">App Store</a>' if STORE else ""}</div>
         <div><h4>{esc(help_)}</h4><a href="{href(lang, 'support/')}">{esc(t['nav'][0])}</a><a href="{href(lang, GUIDE_PAGE)}">{esc(GUIDE[lang]['link'])}</a><a href="mailto:{MAIL}">{MAIL}</a></div>
         <div><h4>{esc(legal)}</h4><a href="{href(lang, 'privacy/')}">{esc(t['nav'][1])}</a></div>
       </nav>
